@@ -62,33 +62,43 @@
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-vanilla-50/95 backdrop-blur border-b border-vanilla-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <a href="#" class="flex items-center gap-2.5 min-w-0">
-        <span class="w-10 h-10 rounded-2xl bg-vanilla-100 border border-vanilla-200 flex items-center justify-center text-xl shadow-sm shrink-0" aria-hidden="true">🧁</span>
+        <span class="w-10 h-10 rounded-2xl bg-vanilla-100 border border-vanilla-200 flex items-center justify-center text-xl shadow-2xs shrink-0" aria-hidden="true">🧁</span>
         <div class="truncate">
-          <span class="block font-bold text-base sm:text-lg text-vanilla-900 leading-tight truncate">قنادی خانگی وانیل</span>
-          <span class="block text-xs text-vanilla-700 truncate">پخت تازه روز • مواد طبیعی و خانگی</span>
+          <span class="block font-bold text-sm sm:text-lg text-vanilla-900 leading-tight truncate">قنادی خانگی وانیل</span>
+          <span class="block text-xs text-vanilla-700 truncate">پخت تازه روز • ثبت مستقیم سفارش</span>
         </div>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-vanilla-800">
         <a href="#catalog" class="hover:text-vanilla-600 transition">منوی کیک و دسر</a>
         <a href="#custom-cake" class="hover:text-vanilla-600 transition">سفارش کیک اختصاصی</a>
-        <a href="#order-rules" class="hover:text-vanilla-600 transition">شرایط ثبت و ارسال</a>
+        <a href="#order-history-section" class="hover:text-vanilla-600 transition">تاریخچه سفارش‌ها</a>
       </nav>
 
-      <button
-        id="open-cart-btn"
-        type="button"
-        class="relative inline-flex items-center gap-2 rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 text-vanilla-50 px-3.5 py-2.5 text-sm font-semibold shadow-sm transition active:scale-[0.99] shrink-0"
-        aria-label="باز کردن سبد سفارش"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-        </svg>
-        <span>سبد سفارش</span>
-        <span id="cart-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-vanilla-400 text-vanilla-950 text-xs font-extrabold">0</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="#order-history-section"
+          class="inline-flex items-center gap-1.5 rounded-2xl bg-white hover:bg-vanilla-100 text-vanilla-900 border border-vanilla-300 px-3 py-2.5 text-xs sm:text-sm font-bold transition"
+        >
+          <span>تاریخچه</span>
+          <span id="history-count-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-vanilla-100 text-vanilla-900 border border-vanilla-200 text-xs font-extrabold">۰</span>
+        </a>
+
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="relative inline-flex items-center gap-2 rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 text-vanilla-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold shadow-2xs transition active:scale-[0.99]"
+          aria-label="باز کردن سبد سفارش"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>سبد سفارش</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-vanilla-400 text-vanilla-950 text-xs font-extrabold">۰</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -98,16 +108,16 @@
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 rounded-full bg-white border border-vanilla-200 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-vanilla-800 shadow-2xs">
           <span>✨</span>
-          <span>سفارش مستقیم به واتساپ با هماهنگی دقیق زمان تحویل</span>
+          <span>ثبت سفارش سریع در همین صفحه با اعلان خودکار</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold text-vanilla-900 leading-snug">
           طعم اصیل و خانگی کیک‌های تازه، با خامه و مواد درجه‌یک
         </h1>
         <p class="text-sm sm:text-base text-vanilla-800/90 leading-relaxed max-w-2xl">
-          در قنادی خانگی وانیل، هر کیک و دسر پس از ثبت سفارش و با مواد تازه تهیه می‌شود. می‌توانید از منوی آماده انتخاب کنید یا کیک تولد اختصاصی خود را با طعم، فیلینگ و نوشته دلخواه بسازید.
+          در قنادی خانگی وانیل، هر کیک و دسر پس از ثبت سفارش و با مواد تازه تهیه می‌شود. پس از زدن دکمه ثبت نهایی، سفارش شما در تاریخچه همین مرورگر ذخیره می‌شود و اعلان آن بدون باز کردن هیچ پنجره بیرونی برای مدیریت ارسال می‌گردد.
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#catalog" class="rounded-2xl bg-vanilla-700 hover:bg-vanilla-800 text-white px-5 py-3 text-sm font-bold shadow-sm transition">
+          <a href="#catalog" class="rounded-2xl bg-vanilla-700 hover:bg-vanilla-800 text-white px-5 py-3 text-sm font-bold shadow-2xs transition">
             مشاهده منو و قیمت‌ها
           </a>
           <a href="#custom-cake" class="rounded-2xl bg-white hover:bg-vanilla-100 text-vanilla-900 border border-vanilla-300 px-5 py-3 text-sm font-bold transition">
@@ -117,10 +127,10 @@
       </div>
 
       <div class="lg:col-span-5">
-        <div class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-6 shadow-2xs space-y-4">
           <div class="flex items-center justify-between border-b border-vanilla-100 pb-3">
-            <span class="font-bold text-vanilla-900 text-sm sm:text-base">مسیر سریع سفارش</span>
-            <span class="text-xs rounded-full bg-vanilla-100 text-vanilla-800 px-2.5 py-1 font-medium">بدون پیچیدگی</span>
+            <span class="font-bold text-vanilla-900 text-sm sm:text-base">مسیر ساده ثبت سفارش</span>
+            <span class="text-xs rounded-full bg-vanilla-100 text-vanilla-800 px-2.5 py-1 font-medium">ثبت درون‌صفحه‌ای</span>
           </div>
           <ol class="space-y-3 text-sm text-vanilla-800">
             <li class="flex items-start gap-3">
@@ -129,11 +139,11 @@
             </li>
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-vanilla-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">۲</span>
-              <span>نام، شماره تماس و محدوده/آدرس تحویل را در سبد وارد کنید.</span>
+              <span>نام، شماره تماس و محدوده/آدرس تحویل را در سبد سفارش تکمیل کنید.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="w-6 h-6 rounded-full bg-vanilla-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">۳</span>
-              <span>سفارش در واتساپ ارسال می‌شود و هزینه ارسال پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.</span>
+              <span>با ثبت نهایی، سفارش در تاریخچه ذخیره می‌شود و هزینه ارسال پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.</span>
             </li>
           </ol>
         </div>
@@ -165,7 +175,7 @@
     </section>
 
     <!-- Custom Cake Order Builder -->
-    <section id="custom-cake" class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-8 shadow-sm">
+    <section id="custom-cake" class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-8 shadow-2xs">
       <div class="max-w-3xl mb-6">
         <span class="text-xs font-bold text-vanilla-600">طراحی سفارشی</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-vanilla-900 mt-1">کیک تولد و مناسبتی اختصاصی بسازید</h2>
@@ -242,7 +252,7 @@
           <button
             id="add-custom-cake-btn"
             type="button"
-            class="w-full rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 text-white py-3 px-4 text-sm font-bold shadow-sm transition active:scale-[0.99]"
+            class="w-full rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 text-white py-3 px-4 text-sm font-bold shadow-2xs transition active:scale-[0.99]"
           >
             افزودن کیک اختصاصی به سبد سفارش
           </button>
@@ -256,7 +266,7 @@
         <div class="text-xl">🎂</div>
         <h3 class="font-bold text-vanilla-900 text-base">پخت تازه و سفارشی</h3>
         <p class="text-sm text-vanilla-800/85 leading-relaxed">
-          کیک‌ها پس از هماهنگی سفارش آماده می‌شوند تا بافت اسفنج، خامه و فیلینگ کاملاً تازه به دست شما برسد.
+          کیک‌ها پس از ثبت سفارش با مواد تازه آماده می‌شوند تا بافت اسفنج، خامه و فیلینگ کاملاً تازه به دست شما برسد.
         </p>
       </div>
 
@@ -269,11 +279,77 @@
       </div>
 
       <div class="rounded-2xl bg-white border border-vanilla-200 p-5 space-y-2">
-        <div class="text-xl">💬</div>
-        <h3 class="font-bold text-vanilla-900 text-base">تأیید نهایی در واتساپ</h3>
+        <div class="text-xl">📋</div>
+        <h3 class="font-bold text-vanilla-900 text-base">ثبت و پیگیری در همین صفحه</h3>
         <p class="text-sm text-vanilla-800/85 leading-relaxed">
-          پس از تکمیل فرم در سبد، پیام سفارش آماده می‌شود تا در واتساپ ارسال و زمان دقیق تحویل هماهنگ شود.
+          سفارش‌ها در تاریخچه همین مرورگر ذخیره می‌شوند و اعلان آن‌ها بدون باز شدن پنجره بیرونی ارسال می‌شود.
         </p>
+      </div>
+    </section>
+
+    <!-- Local Order History & Export Section -->
+    <section id="order-history-section" class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-8 shadow-2xs space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-vanilla-100 pb-4">
+        <div>
+          <span class="text-xs font-bold text-vanilla-600">سوابق ثبت‌شده در این مرورگر</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-vanilla-900 mt-1">تاریخچه سفارش‌ها</h2>
+          <p class="text-xs sm:text-sm text-vanilla-800/80 mt-1">
+            سفارش‌های ثبت‌شده در این دستگاه ذخیره می‌شوند و می‌توانید آن‌ها را مشاهده، خروجی JSON/متن دریافت یا پاکسازی کنید.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="export-json-btn"
+            type="button"
+            class="rounded-xl bg-vanilla-100 hover:bg-vanilla-200 text-vanilla-900 border border-vanilla-300 px-3.5 py-2 text-xs sm:text-sm font-bold transition"
+          >
+            خروجی JSON
+          </button>
+          <button
+            id="export-text-btn"
+            type="button"
+            class="rounded-xl bg-vanilla-100 hover:bg-vanilla-200 text-vanilla-900 border border-vanilla-300 px-3.5 py-2 text-xs sm:text-sm font-bold transition"
+          >
+            خروجی متنی
+          </button>
+          <button
+            id="clear-history-btn"
+            type="button"
+            class="rounded-xl bg-berry-50 hover:bg-berry-100 text-berry-600 border border-berry-100 px-3.5 py-2 text-xs sm:text-sm font-bold transition"
+          >
+            پاک کردن تاریخچه
+          </button>
+        </div>
+      </div>
+
+      <!-- Export Preview Box -->
+      <div id="history-export-box" class="hidden rounded-2xl bg-vanilla-50 border border-vanilla-200 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="history-export-title" class="text-xs sm:text-sm font-extrabold text-vanilla-900">خروجی سفارش‌ها</span>
+          <div class="flex items-center gap-2">
+            <button
+              id="copy-export-btn"
+              type="button"
+              class="rounded-lg bg-vanilla-800 hover:bg-vanilla-900 text-white px-3 py-1.5 text-xs font-bold transition"
+            >
+              کپی متن
+            </button>
+            <button
+              id="close-export-btn"
+              type="button"
+              class="rounded-lg bg-white hover:bg-vanilla-100 text-vanilla-800 border border-vanilla-200 px-2.5 py-1.5 text-xs font-bold transition"
+            >
+              بستن
+            </button>
+          </div>
+        </div>
+        <pre id="history-export-content" class="whitespace-pre-wrap break-all text-xs bg-white rounded-xl p-3 border border-vanilla-200 text-vanilla-900 max-h-64 overflow-y-auto leading-relaxed"></pre>
+      </div>
+
+      <!-- History List -->
+      <div id="order-history-list" class="space-y-3">
+        <!-- Populated via JS -->
       </div>
     </section>
   </main>
@@ -332,7 +408,7 @@
       <form id="checkout-form" class="rounded-2xl bg-white border border-vanilla-200 p-4 space-y-3.5">
         <h3 class="font-bold text-sm sm:text-base text-vanilla-900">اطلاعات ثبت سفارش</h3>
 
-        <div id="form-feedback" class="hidden rounded-xl px-3 py-2 text-xs font-semibold"></div>
+        <div id="form-feedback" class="hidden rounded-xl px-3 py-2 text-xs font-semibold leading-relaxed"></div>
 
         <div>
           <label for="customer-name" class="block text-xs font-bold text-vanilla-900 mb-1">نام و نام خانوادگی *</label>
@@ -368,47 +444,53 @@
         </div>
 
         <button
-          id="submit-whatsapp-btn"
+          id="submit-order-btn"
           type="submit"
-          class="w-full rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-4 text-sm font-bold shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
+          class="w-full rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 disabled:opacity-60 text-white py-3 px-4 text-sm font-bold shadow-2xs transition active:scale-[0.99] flex items-center justify-center gap-2"
         >
-          <span>ارسال سفارش در واتساپ</span>
+          <span>ثبت نهایی سفارش</span>
         </button>
       </form>
 
-      <!-- On-screen Confirmation Preview -->
-      <div id="order-confirmation-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-extrabold text-emerald-900">پیش‌نمایش تأیید سفارش</span>
-          <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">آماده واتساپ</span>
+      <!-- In-Page Order Confirmation & Alert Status Box -->
+      <div id="order-confirmation-box" class="hidden rounded-2xl bg-vanilla-100 border border-vanilla-300 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-extrabold text-vanilla-900">سفارش در سایت ثبت شد</span>
+          <span id="confirmed-order-code" class="text-xs font-bold text-vanilla-900 bg-white border border-vanilla-200 px-2.5 py-0.5 rounded-full"></span>
         </div>
-        <p class="text-xs text-emerald-900 leading-relaxed">
-          متن سفارش زیر آماده ارسال به واتساپ است. هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.
+
+        <p class="text-xs text-vanilla-800 leading-relaxed">
+          سفارش شما با موفقیت در تاریخچه همین مرورگر ذخیره شد. هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.
         </p>
-        <pre id="confirmation-message-preview" class="whitespace-pre-wrap font-sans text-xs bg-white rounded-xl p-3 border border-emerald-200 text-vanilla-900 leading-relaxed"></pre>
-        <a
-          id="direct-whatsapp-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-3 text-xs font-bold transition"
-        >
-          باز کردن مجدد چت واتساپ
-        </a>
+
+        <!-- Background Alert Statuses -->
+        <div class="space-y-2 text-xs">
+          <div id="webhook-status-badge" class="rounded-xl px-3 py-2 border font-semibold leading-relaxed"></div>
+          <div id="telegram-status-badge" class="rounded-xl px-3 py-2 border font-semibold leading-relaxed"></div>
+        </div>
+
+        <pre id="confirmation-message-preview" class="whitespace-pre-wrap font-sans text-xs bg-white rounded-xl p-3 border border-vanilla-200 text-vanilla-900 leading-relaxed"></pre>
       </div>
     </div>
   </aside>
 
   <script>
     // =========================================================================
-    // CONFIG: شماره واتساپ و قیمت‌های قابل ویرایش منو و کیک سفارشی
-    // فرمت شماره واتساپ: بدون صفر اول و بدون علامت + (مثال: '989120000000')
+    // CONFIG: تنظیمات وب‌هوک، ربات تلگرام و قیمت‌های قابل ویرایش فروشگاه
+    // برای غیرفعال بودن هر کانال، مقدار مربوطه را خالی ('') بگذارید.
     // =========================================================================
     const CONFIG = {
       shopName: 'قنادی خانگی وانیل',
-      whatsappPhone: '989127392754',
       currencyLabel: 'تومان',
       shippingNotice: 'هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.',
+      storageKey: 'vanilla_cake_shop_orders_v1',
+
+      // آدرس وب‌هوک برای دریافت درخواست POST هنگام ثبت سفارش
+      webhookUrl: '',
+
+      // توکن ربات تلگرام و شناسه چت (Chat ID) مقصد برای ارسال پیام آلرت در پس‌زمینه
+      telegramBotToken: '',
+      telegramChatId: '',
 
       categories: [
         'همه',
@@ -509,7 +591,8 @@
     // =========================================================================
     const state = {
       selectedCategory: 'همه',
-      cart: []
+      cart: [],
+      orders: []
     };
 
     // =========================================================================
@@ -538,6 +621,11 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
+    function generateOrderCode() {
+      const randomPart = Math.floor(1000 + Math.random() * 9000);
+      return `VN-${randomPart}`;
+    }
+
     function calculateCustomCakePrice() {
       const baseSelect = document.getElementById('custom-base');
       const fillingSelect = document.getElementById('custom-filling');
@@ -549,6 +637,157 @@
 
       const total = Math.round(weightObj.price + (baseObj.extraPerKg + fillingObj.extraPerKg) * weightObj.kg);
       return { weightObj, baseObj, fillingObj, total };
+    }
+
+    // =========================================================================
+    // LocalStorage Order History Management
+    // =========================================================================
+    function loadOrdersFromStorage() {
+      try {
+        const raw = localStorage.getItem(CONFIG.storageKey);
+        if (!raw) {
+          state.orders = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        state.orders = Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        state.orders = [];
+      }
+    }
+
+    function saveOrdersToStorage() {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(state.orders));
+      } catch (err) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    function renderOrderHistory() {
+      const listEl = document.getElementById('order-history-list');
+      const badgeEl = document.getElementById('history-count-badge');
+
+      badgeEl.textContent = state.orders.length.toLocaleString('fa-IR');
+
+      if (!state.orders.length) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-vanilla-50 border border-dashed border-vanilla-300 p-6 text-center space-y-1.5">
+            <p class="text-sm font-bold text-vanilla-900">هنوز سفارشی در تاریخچه این مرورگر ثبت نشده است</p>
+            <p class="text-xs text-vanilla-700">پس از ثبت نهایی سفارش، جزئیات آن به صورت خودکار اینجا نمایش داده می‌شود.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.orders.map(order => {
+        const itemsHtml = (order.items || []).map(item => `
+          <li class="text-xs text-vanilla-800 flex items-start justify-between gap-2">
+            <span>• ${escapeHtml(item.title)} (${escapeHtml(String(item.quantity))} عدد)${item.subtitle ? ` — ${escapeHtml(item.subtitle)}` : ''}</span>
+            <span class="font-bold text-vanilla-900 shrink-0">${formatPrice(item.lineTotal)}</span>
+          </li>
+        `).join('');
+
+        return `
+          <article class="rounded-2xl bg-vanilla-50/80 border border-vanilla-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-vanilla-200/70 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-sm text-vanilla-900">کد سفارش: ${escapeHtml(order.orderCode)}</span>
+                <span class="text-xs rounded-full bg-white border border-vanilla-200 px-2.5 py-0.5 font-semibold text-vanilla-800">
+                  ${escapeHtml(order.createdAtFormatted || '')}
+                </span>
+              </div>
+              <span class="font-extrabold text-sm text-vanilla-900">جمع اقلام: ${formatPrice(order.subtotal)}</span>
+            </div>
+
+            <ul class="space-y-1">
+              ${itemsHtml}
+            </ul>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white rounded-xl p-3 border border-vanilla-200/80 text-vanilla-800">
+              <div><span class="font-bold text-vanilla-900">مشتری:</span> ${escapeHtml(order.customerName)}</div>
+              <div><span class="font-bold text-vanilla-900">تماس/توضیحات:</span> ${escapeHtml(order.customerPhone)}</div>
+              <div><span class="font-bold text-vanilla-900">محدوده/آدرس:</span> ${escapeHtml(order.customerAddress)}</div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-vanilla-700">
+              <span>${escapeHtml(order.shippingNotice || CONFIG.shippingNotice)}</span>
+              <span class="font-semibold">
+                وب‌هوک: ${escapeHtml(order.alertStatus?.webhook || 'تنظیم نشده')} • تلگرام: ${escapeHtml(order.alertStatus?.telegram || 'تنظیم نشده')}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildOrdersTextExport() {
+      if (!state.orders.length) {
+        return 'هیچ سفارشی در تاریخچه ثبت نشده است.';
+      }
+      return state.orders.map((order, idx) => {
+        const itemLines = (order.items || []).map(i => `  - ${i.title} (${i.quantity} عدد) | ${formatPrice(i.lineTotal)}${i.subtitle ? ` [${i.subtitle}]` : ''}`).join('\n');
+        return [
+          `#${idx + 1} | کد سفارش: ${order.orderCode} | زمان: ${order.createdAtFormatted}`,
+          `مشتری: ${order.customerName} | تماس/توضیحات: ${order.customerPhone}`,
+          `محدوده/آدرس: ${order.customerAddress}`,
+          'اقلام:',
+          itemLines,
+          `جمع اقلام: ${formatPrice(order.subtotal)}`,
+          order.shippingNotice || CONFIG.shippingNotice,
+          `وضعیت اعلان -> وب‌هوک: ${order.alertStatus?.webhook || 'تنظیم نشده'} | تلگرام: ${order.alertStatus?.telegram || 'تنظیم نشده'}`,
+          '----------------------------------------'
+        ].join('\n');
+      }).join('\n');
+    }
+
+    function openExportBox(title, content) {
+      const box = document.getElementById('history-export-box');
+      document.getElementById('history-export-title').textContent = title;
+      document.getElementById('history-export-content').textContent = content;
+      box.classList.remove('hidden');
+    }
+
+    function initHistoryControls() {
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        openExportBox('خروجی JSON تاریخچه سفارش‌ها', JSON.stringify(state.orders, null, 2));
+      });
+
+      document.getElementById('export-text-btn').addEventListener('click', () => {
+        openExportBox('خروجی متنی تاریخچه سفارش‌ها', buildOrdersTextExport());
+      });
+
+      document.getElementById('close-export-btn').addEventListener('click', () => {
+        document.getElementById('history-export-box').classList.add('hidden');
+      });
+
+      document.getElementById('copy-export-btn').addEventListener('click', () => {
+        const text = document.getElementById('history-export-content').textContent || '';
+        const copyBtn = document.getElementById('copy-export-btn');
+        try {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'absolute';
+          helper.style.left = '-9999px';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          document.body.removeChild(helper);
+          copyBtn.textContent = 'کپی شد';
+          setTimeout(() => { copyBtn.textContent = 'کپی متن'; }, 1800);
+        } catch (err) {
+          copyBtn.textContent = 'خطا در کپی';
+          setTimeout(() => { copyBtn.textContent = 'کپی متن'; }, 1800);
+        }
+      });
+
+      document.getElementById('clear-history-btn').addEventListener('click', () => {
+        state.orders = [];
+        saveOrdersToStorage();
+        renderOrderHistory();
+        document.getElementById('history-export-box').classList.add('hidden');
+      });
     }
 
     // =========================================================================
@@ -857,47 +1096,144 @@
     }
 
     // =========================================================================
-    // WhatsApp Message Builder & Checkout Submission
+    // Background Webhook & Telegram Alerts + Order Persistence
     // =========================================================================
-    function buildWhatsAppOrderMessage({ customerName, customerPhone, customerAddress }) {
+    function buildOrderSummaryText(order) {
       const lines = [];
-      lines.push(`سلام، سفارش جدید از ${CONFIG.shopName}:`);
+      lines.push(`سفارش جدید (${order.orderCode}) — ${CONFIG.shopName}`);
+      lines.push(`زمان ثبت: ${order.createdAtFormatted}`);
       lines.push('------------------------');
 
-      state.cart.forEach((item, index) => {
-        const lineTotal = formatPrice(item.unitPrice * item.quantity);
-        lines.push(`${index + 1}. ${item.title} (${item.quantity} عدد) - ${lineTotal}`);
+      (order.items || []).forEach((item, index) => {
+        lines.push(`${index + 1}. ${item.title} (${item.quantity} عدد) - ${formatPrice(item.lineTotal)}`);
         if (item.subtitle) {
           lines.push(`   جزئیات: ${item.subtitle}`);
         }
       });
 
       lines.push('------------------------');
-      lines.push(`جمع اقلام: ${formatPrice(getCartSubtotal())}`);
-      lines.push(CONFIG.shippingNotice);
+      lines.push(`جمع اقلام: ${formatPrice(order.subtotal)}`);
+      lines.push(order.shippingNotice || CONFIG.shippingNotice);
       lines.push('------------------------');
-      lines.push(`نام سفارش‌دهنده: ${customerName}`);
-      lines.push(`شماره تماس / توضیحات: ${customerPhone}`);
-      lines.push(`محدوده / آدرس تحویل: ${customerAddress}`);
+      lines.push(`نام سفارش‌دهنده: ${order.customerName}`);
+      lines.push(`شماره تماس / توضیحات: ${order.customerPhone}`);
+      lines.push(`محدوده / آدرس تحویل: ${order.customerAddress}`);
 
       return lines.join('\n');
+    }
+
+    async function sendWebhookAlert(order) {
+      const url = String(CONFIG.webhookUrl || '').trim();
+      if (!url) {
+        return { status: 'تنظیم نشده', detail: 'آدرس webhookUrl در CONFIG خالی است.' };
+      }
+
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            event: 'new_order',
+            shopName: CONFIG.shopName,
+            order
+          })
+        });
+
+        if (response.ok) {
+          return { status: 'ارسال موفق', detail: 'درخواست POST با موفقیت به وب‌هوک ارسال شد.' };
+        }
+        return {
+          status: `خطای HTTP ${response.status}`,
+          detail: `سرور وب‌هوک کد وضعیت ${response.status} برگرداند.`
+        };
+      } catch (err) {
+        return {
+          status: 'خطای ارسال',
+          detail: 'ارسال به وب‌هوک با خطا یا محدودیت شبکه/CORS مواجه شد.'
+        };
+      }
+    }
+
+    async function sendTelegramAlert(order) {
+      const token = String(CONFIG.telegramBotToken || '').trim();
+      const chatId = String(CONFIG.telegramChatId || '').trim();
+
+      if (!token || !chatId) {
+        return {
+          status: 'تنظیم نشده',
+          detail: 'telegramBotToken یا telegramChatId در CONFIG تکمیل نشده است.'
+        };
+      }
+
+      const endpoint = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
+      const text = buildOrderSummaryText(order);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text
+          })
+        });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (parseErr) {
+          data = null;
+        }
+
+        if (response.ok && data && data.ok) {
+          return { status: 'ارسال موفق', detail: 'پیام آلرت با موفقیت به ربات تلگرام ارسال شد.' };
+        }
+
+        const errDesc = data && data.description ? ` (${data.description})` : '';
+        return {
+          status: 'خطای تلگرام',
+          detail: `ارسال پیام تلگرام ناموفق بود${errDesc}.`
+        };
+      } catch (err) {
+        return {
+          status: 'خطای ارتباط',
+          detail: 'امکان برقراری ارتباط با API تلگرام از این مرورگر وجود نداشت.'
+        };
+      }
+    }
+
+    function applyStatusBadgeStyle(el, labelText, kind) {
+      el.className = 'rounded-xl px-3 py-2 border text-xs font-semibold leading-relaxed';
+      if (kind === 'success') {
+        el.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+      } else if (kind === 'error') {
+        el.classList.add('bg-berry-50', 'text-berry-600', 'border-berry-100');
+      } else {
+        el.classList.add('bg-white', 'text-vanilla-800', 'border-vanilla-200');
+      }
+      el.textContent = labelText;
     }
 
     function showFormFeedback(message, isError = true) {
       const box = document.getElementById('form-feedback');
       box.textContent = message;
-      box.classList.remove('hidden', 'bg-berry-50', 'text-berry-600', 'border', 'border-berry-100', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      box.className = 'rounded-xl px-3 py-2 text-xs font-semibold leading-relaxed';
       if (isError) {
         box.classList.add('bg-berry-50', 'text-berry-600', 'border', 'border-berry-100');
       } else {
-        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+        box.classList.add('bg-vanilla-100', 'text-vanilla-900', 'border', 'border-vanilla-300');
       }
     }
 
     function initCheckoutForm() {
       const form = document.getElementById('checkout-form');
+      const submitBtn = document.getElementById('submit-order-btn');
 
-      form.addEventListener('submit', event => {
+      form.addEventListener('submit', async event => {
         event.preventDefault();
 
         if (state.cart.length === 0) {
@@ -914,35 +1250,78 @@
           return;
         }
 
-        const sanitizedPhone = String(CONFIG.whatsappPhone || '').replace(/\D/g, '');
-        if (!sanitizedPhone) {
-          showFormFeedback('شماره واتساپ در تنظیمات اولیه ثبت نشده است.', true);
-          return;
-        }
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'در حال ثبت و ارسال اعلان...';
+        showFormFeedback('در حال ذخیره سفارش در تاریخچه و ارسال اعلان‌های پس‌زمینه...', false);
 
-        const orderMessage = buildWhatsAppOrderMessage({
+        const now = new Date();
+        const orderItems = state.cart.map(item => ({
+          title: item.title,
+          subtitle: item.subtitle || '',
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+          lineTotal: item.unitPrice * item.quantity
+        }));
+
+        const orderRecord = {
+          orderCode: generateOrderCode(),
+          createdAtIso: now.toISOString(),
+          createdAtFormatted: now.toLocaleString('fa-IR'),
           customerName,
           customerPhone,
-          customerAddress
-        });
+          customerAddress,
+          items: orderItems,
+          subtotal: getCartSubtotal(),
+          shippingNotice: CONFIG.shippingNotice,
+          alertStatus: {
+            webhook: 'در حال بررسی...',
+            telegram: 'در حال بررسی...'
+          }
+        };
 
-        const whatsappUrl = `https://wa.me/${sanitizedPhone}?text=${encodeURIComponent(orderMessage)}`;
+        const [webhookResult, telegramResult] = await Promise.all([
+          sendWebhookAlert(orderRecord),
+          sendTelegramAlert(orderRecord)
+        ]);
 
-        showFormFeedback('پیام سفارش آماده شد و پنجره واتساپ در حال باز شدن است.', false);
+        orderRecord.alertStatus = {
+          webhook: webhookResult.status,
+          telegram: telegramResult.status
+        };
 
-        const confirmationBox = document.getElementById('order-confirmation-box');
-        const previewEl = document.getElementById('confirmation-message-preview');
-        const directLinkEl = document.getElementById('direct-whatsapp-link');
+        state.orders.unshift(orderRecord);
+        saveOrdersToStorage();
+        renderOrderHistory();
 
-        previewEl.textContent = orderMessage;
-        directLinkEl.href = whatsappUrl;
-        confirmationBox.classList.remove('hidden');
+        const summaryText = buildOrderSummaryText(orderRecord);
 
-        try {
-          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-        } catch (err) {
-          // Fallback handled by direct link button inside confirmation box
-        }
+        document.getElementById('confirmed-order-code').textContent = `کد ${orderRecord.orderCode}`;
+        document.getElementById('confirmation-message-preview').textContent = summaryText;
+
+        const webhookBadge = document.getElementById('webhook-status-badge');
+        const telegramBadge = document.getElementById('telegram-status-badge');
+
+        applyStatusBadgeStyle(
+          webhookBadge,
+          `وضعیت وب‌هوک: ${webhookResult.status} — ${webhookResult.detail}`,
+          webhookResult.status === 'ارسال موفق' ? 'success' : (webhookResult.status === 'تنظیم نشده' ? 'neutral' : 'error')
+        );
+
+        applyStatusBadgeStyle(
+          telegramBadge,
+          `وضعیت ربات تلگرام: ${telegramResult.status} — ${telegramResult.detail}`,
+          telegramResult.status === 'ارسال موفق' ? 'success' : (telegramResult.status === 'تنظیم نشده' ? 'neutral' : 'error')
+        );
+
+        document.getElementById('order-confirmation-box').classList.remove('hidden');
+
+        state.cart = [];
+        renderCart();
+        form.reset();
+        showFormFeedback('سفارش با موفقیت ثبت شد و در تاریخچه همین صفحه ذخیره گردید.', false);
+
+        submitBtn.disabled = false;
+        submitBtn.querySelector('span').textContent = 'ثبت نهایی سفارش';
       });
     }
 
@@ -951,10 +1330,13 @@
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       try {
+        loadOrdersFromStorage();
         renderCategoryTabs();
         renderProducts();
         initCustomCakeBuilder();
         renderCart();
+        renderOrderHistory();
+        initHistoryControls();
         initCheckoutForm();
 
         document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
