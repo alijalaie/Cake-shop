@@ -1,1025 +1,975 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="scroll-smooth">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قنادی خانگی وانیل | کیک و شیرینی تازه و دست‌ساز</title>
-    
-    <!-- فونت وزیرمتن برای تایپوگرافی استاندارد و زیبای فارسی -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- آیکون‌های Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <!-- تیلویند CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Vazirmatn', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FFFBF7',
-                        chocolate: '#3E2723',
-                        terracotta: '#C86D51',
-                        'terracotta-dark': '#B05A40',
-                        blush: '#F4E4E1',
-                        'blush-light': '#FAF0EE',
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قنادی خانگی وانیل | سفارش کیک و شیرینی خانگی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            vanilla: {
+              50: '#FDF9F3',
+              100: '#F9EFE2',
+              200: '#F0DEC4',
+              300: '#E5C59D',
+              400: '#D6A46D',
+              500: '#C4864A',
+              600: '#A96B37',
+              700: '#8A532B',
+              800: '#6F4325',
+              900: '#4A2B18',
+            },
+            berry: {
+              50: '#FDF2F4',
+              100: '#FCE7EB',
+              500: '#B84A5E',
+              600: '#9B384B',
             }
+          }
         }
-    </script>
-    <style>
-        body {
-            background-color: #FFFBF7;
-            color: #3E2723;
-            font-family: 'Vazirmatn', sans-serif;
-            overflow-x: hidden;
-        }
-        /* اسکرول‌بار سفارشی */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFFBF7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D7CCC8;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #C86D51;
-        }
-        .glass-header {
-            background: rgba(255, 251, 247, 0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+      background-color: #FDF9F3;
+      color: #4A2B18;
+      overflow-x: hidden;
+    }
+    .cart-backdrop {
+      background-color: rgba(42, 22, 10, 0.45);
+      backdrop-filter: blur(3px);
+    }
+    .drawer-transition {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-terracotta selection:text-white">
+<body class="min-h-screen flex flex-col bg-vanilla-50 text-vanilla-900">
 
-    <!-- نوار اعلان بالای صفحه -->
-    <div class="bg-chocolate text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium">
-        <span>✨ پخت روزانه با مواد اولیه ۱۰۰٪ طبیعی و بدون مواد نگهدارنده | ارسال رایگان برای سفارش‌های بالای ۱.۵ میلیون تومان</span>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-vanilla-50/95 backdrop-blur border-b border-vanilla-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-10 h-10 rounded-2xl bg-vanilla-100 border border-vanilla-200 flex items-center justify-center text-xl shadow-sm shrink-0" aria-hidden="true">🧁</span>
+        <div class="truncate">
+          <span class="block font-bold text-base sm:text-lg text-vanilla-900 leading-tight truncate">قنادی خانگی وانیل</span>
+          <span class="block text-xs text-vanilla-700 truncate">پخت تازه روز • مواد طبیعی و خانگی</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-vanilla-800">
+        <a href="#catalog" class="hover:text-vanilla-600 transition">منوی کیک و دسر</a>
+        <a href="#custom-cake" class="hover:text-vanilla-600 transition">سفارش کیک اختصاصی</a>
+        <a href="#order-rules" class="hover:text-vanilla-600 transition">شرایط ثبت و ارسال</a>
+      </nav>
+
+      <button
+        id="open-cart-btn"
+        type="button"
+        class="relative inline-flex items-center gap-2 rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 text-vanilla-50 px-3.5 py-2.5 text-sm font-semibold shadow-sm transition active:scale-[0.99] shrink-0"
+        aria-label="باز کردن سبد سفارش"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>سبد سفارش</span>
+        <span id="cart-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-vanilla-400 text-vanilla-950 text-xs font-extrabold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-vanilla-200/80 bg-gradient-to-b from-vanilla-100/80 to-vanilla-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-full bg-white border border-vanilla-200 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-vanilla-800 shadow-2xs">
+          <span>✨</span>
+          <span>سفارش مستقیم به واتساپ با هماهنگی دقیق زمان تحویل</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-vanilla-900 leading-snug">
+          طعم اصیل و خانگی کیک‌های تازه، با خامه و مواد درجه‌یک
+        </h1>
+        <p class="text-sm sm:text-base text-vanilla-800/90 leading-relaxed max-w-2xl">
+          در قنادی خانگی وانیل، هر کیک و دسر پس از ثبت سفارش و با مواد تازه تهیه می‌شود. می‌توانید از منوی آماده انتخاب کنید یا کیک تولد اختصاصی خود را با طعم، فیلینگ و نوشته دلخواه بسازید.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#catalog" class="rounded-2xl bg-vanilla-700 hover:bg-vanilla-800 text-white px-5 py-3 text-sm font-bold shadow-sm transition">
+            مشاهده منو و قیمت‌ها
+          </a>
+          <a href="#custom-cake" class="rounded-2xl bg-white hover:bg-vanilla-100 text-vanilla-900 border border-vanilla-300 px-5 py-3 text-sm font-bold transition">
+            ساخت کیک اختصاصی
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-vanilla-100 pb-3">
+            <span class="font-bold text-vanilla-900 text-sm sm:text-base">مسیر سریع سفارش</span>
+            <span class="text-xs rounded-full bg-vanilla-100 text-vanilla-800 px-2.5 py-1 font-medium">بدون پیچیدگی</span>
+          </div>
+          <ol class="space-y-3 text-sm text-vanilla-800">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-vanilla-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">۱</span>
+              <span>کیک‌های آماده یا کیک اختصاصی دلخواه خود را به سبد اضافه کنید.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-vanilla-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">۲</span>
+              <span>نام، شماره تماس و محدوده/آدرس تحویل را در سبد وارد کنید.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-vanilla-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">۳</span>
+              <span>سفارش در واتساپ ارسال می‌شود و هزینه ارسال پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-14">
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-vanilla-600">منوی محصولات</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-vanilla-900 mt-1">کیک‌ها و دسرهای خانگی</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="دسته‌بندی محصولات">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- Custom Cake Order Builder -->
+    <section id="custom-cake" class="rounded-3xl bg-white border border-vanilla-200 p-5 sm:p-8 shadow-sm">
+      <div class="max-w-3xl mb-6">
+        <span class="text-xs font-bold text-vanilla-600">طراحی سفارشی</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-vanilla-900 mt-1">کیک تولد و مناسبتی اختصاصی بسازید</h2>
+        <p class="text-sm text-vanilla-800/85 mt-1.5 leading-relaxed">
+          طعم پایه، فیلینگ میانی، وزن تقریبی، نوشته روی کیک و تاریخ تحویل را انتخاب کنید تا قیمت تخمینی کیک به صورت زنده محاسبه شود و بتوانید آن را به سبد سفارش اضافه کنید.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Base Flavor -->
+          <div>
+            <label for="custom-base" class="block text-sm font-bold text-vanilla-900 mb-1.5">طعم پایه کیک</label>
+            <select id="custom-base" class="w-full rounded-2xl border border-vanilla-300 bg-vanilla-50/70 px-3.5 py-2.5 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <!-- Filling -->
+          <div>
+            <label for="custom-filling" class="block text-sm font-bold text-vanilla-900 mb-1.5">فیلینگ میانی</label>
+            <select id="custom-filling" class="w-full rounded-2xl border border-vanilla-300 bg-vanilla-50/70 px-3.5 py-2.5 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <!-- Weight -->
+          <div>
+            <label for="custom-weight" class="block text-sm font-bold text-vanilla-900 mb-1.5">وزن تقریبی کیک</label>
+            <select id="custom-weight" class="w-full rounded-2xl border border-vanilla-300 bg-vanilla-50/70 px-3.5 py-2.5 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <!-- Delivery Date -->
+          <div>
+            <label for="custom-date" class="block text-sm font-bold text-vanilla-900 mb-1.5">تاریخ تحویل درخواستی</label>
+            <input
+              id="custom-date"
+              type="date"
+              class="w-full rounded-2xl border border-vanilla-300 bg-vanilla-50/70 px-3.5 py-2.5 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600"
+            />
+          </div>
+
+          <!-- Text on Cake -->
+          <div class="sm:col-span-2">
+            <label for="custom-text" class="block text-sm font-bold text-vanilla-900 mb-1.5">نوشته روی کیک (اختیاری)</label>
+            <input
+              id="custom-text"
+              type="text"
+              maxlength="60"
+              placeholder="مثال: تولدت مبارک عزیزم"
+              class="w-full rounded-2xl border border-vanilla-300 bg-vanilla-50/70 px-3.5 py-2.5 text-sm text-vanilla-900 placeholder:text-vanilla-700/50 focus:outline-none focus:border-vanilla-600"
+            />
+          </div>
+        </div>
+
+        <!-- Live Calculation Summary Card -->
+        <div class="lg:col-span-5 rounded-2xl bg-vanilla-100/80 border border-vanilla-200 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-vanilla-900 text-base">خلاصه کیک اختصاصی</span>
+            <span class="text-xs font-semibold rounded-full bg-white text-vanilla-800 px-2.5 py-1 border border-vanilla-200">محاسبه زنده</span>
+          </div>
+
+          <div id="custom-preview-details" class="text-xs sm:text-sm text-vanilla-800 space-y-1.5 bg-white/80 rounded-2xl p-3.5 border border-vanilla-200/80">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="flex items-baseline justify-between pt-1 border-t border-vanilla-200">
+            <span class="text-sm font-semibold text-vanilla-800">قیمت تخمینی کیک:</span>
+            <span id="custom-total-price" class="text-lg sm:text-xl font-extrabold text-vanilla-900">۰ تومان</span>
+          </div>
+
+          <button
+            id="add-custom-cake-btn"
+            type="button"
+            class="w-full rounded-2xl bg-vanilla-800 hover:bg-vanilla-900 text-white py-3 px-4 text-sm font-bold shadow-sm transition active:scale-[0.99]"
+          >
+            افزودن کیک اختصاصی به سبد سفارش
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order & Shipping Notice Section -->
+    <section id="order-rules" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-2xl bg-white border border-vanilla-200 p-5 space-y-2">
+        <div class="text-xl">🎂</div>
+        <h3 class="font-bold text-vanilla-900 text-base">پخت تازه و سفارشی</h3>
+        <p class="text-sm text-vanilla-800/85 leading-relaxed">
+          کیک‌ها پس از هماهنگی سفارش آماده می‌شوند تا بافت اسفنج، خامه و فیلینگ کاملاً تازه به دست شما برسد.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-vanilla-200 p-5 space-y-2">
+        <div class="text-xl">🛵</div>
+        <h3 class="font-bold text-vanilla-900 text-base">نحوه ارسال</h3>
+        <p class="text-sm text-vanilla-800/85 leading-relaxed">
+          هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-vanilla-200 p-5 space-y-2">
+        <div class="text-xl">💬</div>
+        <h3 class="font-bold text-vanilla-900 text-base">تأیید نهایی در واتساپ</h3>
+        <p class="text-sm text-vanilla-800/85 leading-relaxed">
+          پس از تکمیل فرم در سبد، پیام سفارش آماده می‌شود تا در واتساپ ارسال و زمان دقیق تحویل هماهنگ شود.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-vanilla-200 bg-vanilla-100/60 py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-vanilla-800">
+      <p class="font-semibold text-vanilla-900">قنادی خانگی وانیل — شیرینی و کیک تازه خانگی</p>
+      <p>هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cart-overlay" class="fixed inset-0 z-40 cart-backdrop hidden" aria-hidden="true"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-vanilla-50 border-r border-vanilla-200 shadow-2xl flex flex-col drawer-transition -translate-x-full"
+    aria-label="سبد سفارش"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-white border-b border-vanilla-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🛍️</span>
+        <h2 class="font-extrabold text-base sm:text-lg text-vanilla-900">سبد سفارش شما</h2>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        class="w-9 h-9 rounded-xl border border-vanilla-200 hover:bg-vanilla-100 flex items-center justify-center text-vanilla-800 transition"
+        aria-label="بستن سبد سفارش"
+      >
+        ✕
+      </button>
     </div>
 
-    <!-- هدر چسبان (Sticky Header) -->
-    <header class="sticky top-0 z-40 glass-header border-b border-blush transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- لوگو و نام برند -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-2xl bg-terracotta text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                        <i data-lucide="cake-slice" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="block text-lg sm:text-xl font-extrabold text-chocolate tracking-tight">قنادی خانگی وانیل</span>
-                        <span class="block text-xs text-chocolate/70">عطر شیرینِ دست‌پخت خانگی</span>
-                    </div>
-                </a>
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Cart Items Container -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Populated via JS -->
+      </div>
 
-                <!-- منوی ناوبری دسکتاپ -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-chocolate/80">
-                    <a href="#home" class="hover:text-terracotta transition-colors py-2">خانه</a>
-                    <a href="#menu" class="hover:text-terracotta transition-colors py-2">منوی کیک‌ها</a>
-                    <a href="#custom-cake" class="hover:text-terracotta transition-colors py-2">سفارش کیک اختصاصی</a>
-                    <a href="#about" class="hover:text-terracotta transition-colors py-2">درباره ما</a>
-                </nav>
+      <!-- Subtotal & Route-Based Shipping Notice -->
+      <div id="cart-summary-box" class="rounded-2xl bg-white border border-vanilla-200 p-4 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-vanilla-800 font-medium">جمع اقلام انتخاب‌شده:</span>
+          <span id="cart-subtotal" class="font-extrabold text-base text-vanilla-900">۰ تومان</span>
+        </div>
+        <div class="rounded-xl bg-vanilla-100 border border-vanilla-200/90 p-3 text-xs text-vanilla-900 leading-relaxed font-medium">
+          هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.
+        </div>
+      </div>
 
-                <!-- دکمه سبد خرید و منوی موبایل -->
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-blush hover:bg-terracotta hover:text-white text-chocolate px-4 py-2.5 rounded-2xl font-bold text-sm transition-all duration-200 shadow-sm cursor-pointer">
-                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                        <span class="hidden sm:inline">سبد خرید</span>
-                        <span id="cart-badge" class="bg-terracotta text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-cream transition-transform">۰</span>
-                    </button>
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="rounded-2xl bg-white border border-vanilla-200 p-4 space-y-3.5">
+        <h3 class="font-bold text-sm sm:text-base text-vanilla-900">اطلاعات ثبت سفارش</h3>
 
-                    <!-- دکمه منوی موبایل -->
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-blush/60 text-chocolate hover:bg-blush">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
+        <div id="form-feedback" class="hidden rounded-xl px-3 py-2 text-xs font-semibold"></div>
+
+        <div>
+          <label for="customer-name" class="block text-xs font-bold text-vanilla-900 mb-1">نام و نام خانوادگی *</label>
+          <input
+            id="customer-name"
+            type="text"
+            required
+            placeholder="نام خود را وارد کنید"
+            class="w-full rounded-xl border border-vanilla-300 bg-vanilla-50 px-3 py-2 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600"
+          />
         </div>
 
-        <!-- منوی کشویی موبایل -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-blush px-4 pt-2 pb-5 space-y-2 shadow-lg">
-            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-blush font-semibold text-sm">خانه</a>
-            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-blush font-semibold text-sm">منوی کیک‌ها</a>
-            <a href="#custom-cake" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-blush font-semibold text-sm">سفارش کیک اختصاصی</a>
-            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-blush font-semibold text-sm">درباره ما</a>
-        </div>
-    </header>
-
-    <!-- بخش اصلی (Hero Section) -->
-    <section id="home" class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
-        <!-- المان‌های تزئینی پس‌زمینه -->
-        <div class="absolute top-10 right-10 w-64 h-64 bg-blush rounded-full mix-blend-multiply filter blur-3xl opacity-70 -z-10"></div>
-        <div class="absolute bottom-10 left-10 w-72 h-72 bg-terracotta/15 rounded-full mix-blend-multiply filter blur-3xl opacity-70 -z-10"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- متن معرفی -->
-                <div class="lg:col-span-6 space-y-6 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 bg-blush px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-terracotta">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        <span>پخت تازه به سفارش شما، تحویل در همان روز</span>
-                    </div>
-                    
-                    <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-chocolate leading-tight">
-                        طعم اصیل کیک‌های <span class="text-terracotta underline decoration-blush decoration-8 underline-offset-8">خونگی و تازه</span> با عشق
-                    </h1>
-                    
-                    <p class="text-base sm:text-lg text-chocolate/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        در قنادی خانگی وانیل، هر کیک درست پس از ثبت سفارش شما با کره حیوانی تازه، شکلات بلژیکی، میوه‌های فصل و بدون هیچ‌گونه افزودنی یا نگهدارنده پخته می‌شود.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#menu" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white px-8 py-4 rounded-2xl font-bold text-base shadow-lg shadow-terracotta/25 hover:-translate-y-0.5 transition-all">
-                            <span>مشاهده منوی کیک‌ها</span>
-                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#custom-cake" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white hover:bg-blush text-chocolate border-2 border-blush px-8 py-4 rounded-2xl font-bold text-base transition-all">
-                            <i data-lucide="wand-2" class="w-5 h-5 text-terracotta"></i>
-                            <span>سفارش کیک اختصاصی</span>
-                        </a>
-                    </div>
-
-                    <!-- ویژگی‌های سریع -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-blush/80 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <span class="block text-xl sm:text-2xl font-extrabold text-terracotta">۱۰۰٪</span>
-                            <span class="text-xs sm:text-sm text-chocolate/75 font-medium">مواد طبیعی و تازه</span>
-                        </div>
-                        <div>
-                            <span class="block text-xl sm:text-2xl font-extrabold text-terracotta">+۴۵۰</span>
-                            <span class="text-xs sm:text-sm text-chocolate/75 font-medium">مشتری راضی</span>
-                        </div>
-                        <div>
-                            <span class="block text-xl sm:text-2xl font-extrabold text-terracotta">۴.۹/۵</span>
-                            <span class="text-xs sm:text-sm text-chocolate/75 font-medium">امتیاز کیفیت طعم</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- تصویر شاخص -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white aspect-[4/3]">
-                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80" 
-                             onerror="this.src='https://placehold.co/800x600/F4E4E1/3E2723?text=Vanilla+Homemade+Bakery'"
-                             alt="کیک شکلاتی خانگی وانیل" 
-                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                    </div>
-                    <!-- کارت شناور روی تصویر -->
-                    <div class="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-blush absolute -bottom-6 right-6 max-w-xs">
-                        <div class="w-12 h-12 rounded-xl bg-blush flex items-center justify-center text-terracotta shrink-0">
-                            <i data-lucide="award" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-chocolate">ضمانت تازگی پخت روز</p>
-                            <p class="text-xs text-chocolate/70 mt-0.5">ارسال با بسته‌بندی ایمن و خنک</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- بخش منوی کیک‌ها و فیلتر دسته‌بندی -->
-    <section id="menu" class="py-16 sm:py-20 bg-white/60 border-y border-blush/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span class="text-terracotta font-bold text-sm tracking-wide">منوی خوشمزه وانیل</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-chocolate">محبوب‌ترین کیک‌ها و دسرهای خانگی</h2>
-                <p class="text-chocolate/75 text-sm sm:text-base">تمامی کیک‌ها با دستور پخت اختصاصی و بهترین مواد اولیه آماده می‌شوند.</p>
-            </div>
-
-            <!-- تب‌های فیلتر دسته‌بندی -->
-            <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
-                <button onclick="filterProducts('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer bg-terracotta text-white shadow-md">
-                    همه کیک‌ها
-                </button>
-                <button onclick="filterProducts('birthday')" data-cat="birthday" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer bg-blush/70 text-chocolate hover:bg-blush">
-                    کیک‌های تولد
-                </button>
-                <button onclick="filterProducts('cafe')" data-cat="cafe" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer bg-blush/70 text-chocolate hover:bg-blush">
-                    کیک‌های عصرانه و کافی‌شاپی
-                </button>
-                <button onclick="filterProducts('cheesecake')" data-cat="cheesecake" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer bg-blush/70 text-chocolate hover:bg-blush">
-                    چیزکیک و دسر
-                </button>
-            </div>
-
-            <!-- شبکه محصولات -->
-            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-                <!-- محصولات توسط جاوااسکریپت رندر می‌شوند -->
-            </div>
-        </div>
-    </section>
-
-    <!-- بخش سفارش کیک اختصاصی (Custom Cake Builder) -->
-    <section id="custom-cake" class="py-16 sm:py-24">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-blush-light rounded-[2.5rem] border border-blush p-6 sm:p-10 lg:p-12 shadow-xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                    
-                    <!-- توضیحات و پیش‌نمایش زنده کیک سفارشی -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <div class="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full text-xs font-bold text-terracotta shadow-sm">
-                            <i data-lucide="palette" class="w-4 h-4"></i>
-                            <span>طراحی کیک دلخواه شما</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-chocolate leading-snug">
-                            کیک اختصاصی خودت رو با سلیقه خودت بساز!
-                        </h2>
-                        <p class="text-sm sm:text-base text-chocolate/80 leading-relaxed">
-                            برای تولد، سالگرد یا دورهمی‌های خاص، طعم کیک اسفنجی، فیلینگ میانی، وزن و متن روی کیک را انتخاب کنید تا دقیقاً مطابق میل شما پخته شود.
-                        </p>
-
-                        <!-- کارت خلاصه و قیمت زنده -->
-                        <div class="bg-white rounded-3xl p-6 border border-blush shadow-md space-y-4">
-                            <div class="flex items-center gap-3 pb-4 border-b border-blush">
-                                <div class="w-12 h-12 rounded-2xl bg-blush text-terracotta flex items-center justify-center">
-                                    <i data-lucide="cake" class="w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-base text-chocolate">خلاصه کیک سفارشی شما</h3>
-                                    <p class="text-xs text-chocolate/60">محاسبه آنلاین قیمت بر اساس انتخاب‌ها</p>
-                                </div>
-                            </div>
-
-                            <ul class="space-y-2.5 text-sm">
-                                <li class="flex justify-between">
-                                    <span class="text-chocolate/70">طعم پایه اسفنجی:</span>
-                                    <span id="summary-sponge" class="font-bold text-chocolate">وانیلی کلاسیک</span>
-                                </li>
-                                <li class="flex justify-between">
-                                    <span class="text-chocolate/70">فیلینگ میانی:</span>
-                                    <span id="summary-filling" class="font-bold text-chocolate">موز و گردو و خامه</span>
-                                </li>
-                                <li class="flex justify-between">
-                                    <span class="text-chocolate/70">وزن انتخابی:</span>
-                                    <span id="summary-weight" class="font-bold text-chocolate">۱ کیلوگرم (مناسب ۶ تا ۸ نفر)</span>
-                                </li>
-                                <li class="flex justify-between">
-                                    <span class="text-chocolate/70">تاریخ تحویل:</span>
-                                    <span id="summary-date" class="font-bold text-terracotta">انتخاب نشده</span>
-                                </li>
-                            </ul>
-
-                            <div class="pt-4 border-t border-blush flex items-center justify-between">
-                                <span class="text-sm font-bold text-chocolate">قیمت نهایی:</span>
-                                <div class="text-left">
-                                    <span id="custom-total-price" class="text-2xl font-extrabold text-terracotta">۶۸۰,۰۰۰</span>
-                                    <span class="text-xs font-bold text-chocolate/70 mr-1">تومان</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- فرم انتخاب گزینه‌های کیک -->
-                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-blush shadow-sm space-y-6">
-                        <!-- انتخاب طعم اسفنج -->
-                        <div>
-                            <label class="block text-sm font-bold text-chocolate mb-3">۱. طعم کیک پایه (اسفنجی) را انتخاب کنید:</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="sponge-options">
-                                <button type="button" onclick="selectCustomOption('sponge', 'وانیلی کلاسیک', 0, this)" class="custom-opt-sponge active p-3.5 rounded-2xl border-2 border-terracotta bg-blush-light text-right transition-all cursor-pointer">
-                                    <span class="block font-bold text-sm text-chocolate">وانیلی کلاسیک</span>
-                                    <span class="block text-xs text-chocolate/60 mt-1">عطر وانیل طبیعی</span>
-                                </button>
-                                <button type="button" onclick="selectCustomOption('sponge', 'شکلاتی غنی', 40000, this)" class="custom-opt-sponge p-3.5 rounded-2xl border-2 border-blush hover:border-terracotta/50 text-right transition-all cursor-pointer">
-                                    <span class="block font-bold text-sm text-chocolate">شکلاتی غنی</span>
-                                    <span class="block text-xs text-terracotta mt-1">+ ۴۰,۰۰۰ تومان</span>
-                                </button>
-                                <button type="button" onclick="selectCustomOption('sponge', 'ردولوت مخملی', 60000, this)" class="custom-opt-sponge p-3.5 rounded-2xl border-2 border-blush hover:border-terracotta/50 text-right transition-all cursor-pointer">
-                                    <span class="block font-bold text-sm text-chocolate">ردولوت مخملی</span>
-                                    <span class="block text-xs text-terracotta mt-1">+ ۶۰,۰۰۰ تومان</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- انتخاب فیلینگ -->
-                        <div>
-                            <label class="block text-sm font-bold text-chocolate mb-3">۲. فیلینگ (مواد میانی کیک) را انتخاب کنید:</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="filling-options">
-                                <button type="button" onclick="selectCustomOption('filling', 'موز و گردو و خامه', 0, this)" class="custom-opt-filling active p-3.5 rounded-2xl border-2 border-terracotta bg-blush-light text-right transition-all cursor-pointer">
-                                    <span class="block font-bold text-sm text-chocolate">موز و گردو</span>
-                                    <span class="block text-xs text-chocolate/60 mt-1">ترکیب کلاسیک و محبوب</span>
-                                </button>
-                                <button type="button" onclick="selectCustomOption('filling', 'نوتلا و فندق برشته', 70000, this)" class="custom-opt-filling p-3.5 rounded-2xl border-2 border-blush hover:border-terracotta/50 text-right transition-all cursor-pointer">
-                                    <span class="block font-bold text-sm text-chocolate">نوتلا و فندق</span>
-                                    <span class="block text-xs text-terracotta mt-1">+ ۷۰,۰۰۰ تومان</span>
-                                </button>
-                                <button type="button" onclick="selectCustomOption('filling', 'توت‌فرنگی تازه و کرم پاتیسیر', 55000, this)" class="custom-opt-filling p-3.5 rounded-2xl border-2 border-blush hover:border-terracotta/50 text-right transition-all cursor-pointer">
-                                    <span class="block font-bold text-sm text-chocolate">توت‌فرنگی تازه</span>
-                                    <span class="block text-xs text-terracotta mt-1">+ ۵۵,۰۰۰ تومان</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- انتخاب وزن -->
-                        <div>
-                            <label class="block text-sm font-bold text-chocolate mb-3">۳. وزن کیک را انتخاب کنید:</label>
-                            <div class="grid grid-cols-3 gap-3" id="weight-options">
-                                <button type="button" onclick="selectCustomWeight(1, '۱ کیلوگرم (مناسب ۶ تا ۸ نفر)', this)" class="custom-opt-weight active p-3.5 rounded-2xl border-2 border-terracotta bg-blush-light text-center transition-all cursor-pointer">
-                                    <span class="block font-extrabold text-base text-chocolate">۱ کیلو</span>
-                                    <span class="block text-xs text-chocolate/60 mt-0.5">۶ تا ۸ نفر</span>
-                                </button>
-                                <button type="button" onclick="selectCustomWeight(1.5, '۱.۵ کیلوگرم (مناسب ۱۰ تا ۱۲ نفر)', this)" class="custom-opt-weight p-3.5 rounded-2xl border-2 border-blush hover:border-terracotta/50 text-center transition-all cursor-pointer">
-                                    <span class="block font-extrabold text-base text-chocolate">۱.۵ کیلو</span>
-                                    <span class="block text-xs text-chocolate/60 mt-0.5">۱۰ تا ۱۲ نفر</span>
-                                </button>
-                                <button type="button" onclick="selectCustomWeight(2, '۲ کیلوگرم (مناسب ۱۵ تا ۱۸ نفر)', this)" class="custom-opt-weight p-3.5 rounded-2xl border-2 border-blush hover:border-terracotta/50 text-center transition-all cursor-pointer">
-                                    <span class="block font-extrabold text-base text-chocolate">۲ کیلو</span>
-                                    <span class="block text-xs text-chocolate/60 mt-0.5">۱۵ تا ۱۸ نفر</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- متن روی کیک و تاریخ تحویل -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="custom-message" class="block text-sm font-bold text-chocolate mb-2">۴. متن نوشته روی کیک (اختیاری):</label>
-                                <input type="text" id="custom-message" placeholder="مثلاً: تولدت مبارک سارا جان" class="w-full px-4 py-3 rounded-2xl border border-blush bg-cream/50 focus:outline-none focus:border-terracotta text-sm">
-                            </div>
-                            <div>
-                                <label for="custom-date" class="block text-sm font-bold text-chocolate mb-2">۵. تاریخ تحویل مد نظر:</label>
-                                <input type="text" id="custom-date" oninput="updateCustomDate(this.value)" placeholder="مثلاً: پنج‌شنبه همین هفته" class="w-full px-4 py-3 rounded-2xl border border-blush bg-cream/50 focus:outline-none focus:border-terracotta text-sm">
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="addCustomCakeToCart()" class="w-full flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white py-4 rounded-2xl font-bold text-base shadow-lg shadow-terracotta/25 transition-all cursor-pointer">
-                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                            <span>افزودن این کیک اختصاصی به سبد خرید</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- بخش درباره ما و ارزش‌های قنادی وانیل -->
-    <section id="about" class="py-16 bg-white/70 border-t border-blush">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-cream p-8 rounded-3xl border border-blush space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-blush text-terracotta flex items-center justify-center">
-                        <i data-lucide="leaf" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-chocolate">مواد اولیه سالم و درجه یک</h3>
-                    <p class="text-sm text-chocolate/75 leading-relaxed">
-                        ما هرگز از مارگارین، پودرهای آماده صنعتی یا اسانس‌های شیمیایی استفاده نمی‌کنیم. کره حیوانی تازه، تخم‌مرغ محلی و شکلات واقعی پایه کار ماست.
-                    </p>
-                </div>
-
-                <div class="bg-cream p-8 rounded-3xl border border-blush space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-blush text-terracotta flex items-center justify-center">
-                        <i data-lucide="flame" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-chocolate">پخت اختصاصی بعد از سفارش</h3>
-                    <p class="text-sm text-chocolate/75 leading-relaxed">
-                        هیچ کیکی در یخچال انبار نمی‌شود! فر آشپزخانه ما دقیقاً برای سفارش شما روشن می‌شود تا عطر و لطافت واقعی کیک خانگی را تجربه کنید.
-                    </p>
-                </div>
-
-                <div class="bg-cream p-8 rounded-3xl border border-blush space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-blush text-terracotta flex items-center justify-center">
-                        <i data-lucide="truck" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-chocolate">ارسال مطمئن و بسته‌بندی شکیل</h3>
-                    <p class="text-sm text-chocolate/75 leading-relaxed">
-                        سفارش‌های شما در جعبه‌های محکم و زیبا به همراه کارت تبریک اختصاصی و با خودروی مخصوص حمل کیک سالم به دستتان می‌رسد.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- فوتر (Footer) -->
-    <footer class="bg-chocolate text-cream pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-cream/15">
-                <!-- معرفی برند -->
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center">
-                            <i data-lucide="cake-slice" class="w-5 h-5"></i>
-                        </div>
-                        <span class="text-xl font-extrabold">قنادی خانگی وانیل</span>
-                    </div>
-                    <p class="text-sm text-cream/75 leading-relaxed">
-                        خلق لحظه‌های شیرین و به‌یادماندنی با کیک‌ها و دسرهای دست‌ساز خانگی، پخته‌شده با عشق و بهترین مواد اولیه طبیعی.
-                    </p>
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="#instagram" onclick="showToast('صفحه اینستاگرام قنادی وانیل: @vanilla.homebakery')" class="w-10 h-10 rounded-xl bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="اینستاگرام">
-                            <i data-lucide="instagram" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#telegram" onclick="showToast('کانال تلگرام قنادی وانیل: @vanilla_bakery')" class="w-10 h-10 rounded-xl bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="تلگرام">
-                            <i data-lucide="send" class="w-5 h-5"></i>
-                        </a>
-                        <a href="tel:02188001234" class="w-10 h-10 rounded-xl bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="تماس">
-                            <i data-lucide="phone" class="w-5 h-5"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- دسترسی سریع -->
-                <div>
-                    <h4 class="font-bold text-base mb-4 text-blush">دسترسی سریع</h4>
-                    <ul class="space-y-2.5 text-sm text-cream/75">
-                        <li><a href="#home" class="hover:text-terracotta transition-colors">صفحه اصلی</a></li>
-                        <li><a href="#menu" class="hover:text-terracotta transition-colors">منوی کامل کیک‌ها</a></li>
-                        <li><a href="#custom-cake" class="hover:text-terracotta transition-colors">ثبت سفارش کیک اختصاصی</a></li>
-                        <li><a href="#about" class="hover:text-terracotta transition-colors">چرا قنادی وانیل؟</a></li>
-                    </ul>
-                </div>
-
-                <!-- ساعات کاری و ثبت سفارش -->
-                <div>
-                    <h4 class="font-bold text-base mb-4 text-blush">ساعات پخت و تحویل</h4>
-                    <ul class="space-y-2.5 text-sm text-cream/75">
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="clock" class="w-4 h-4 text-terracotta"></i>
-                            <span>شنبه تا پنج‌شنبه: ۹ صبح تا ۹ شب</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i data-lucide="calendar" class="w-4 h-4 text-terracotta"></i>
-                            <span>جمعه‌ها: ۱۱ صبح تا ۸ شب</span>
-                        </li>
-                        <li class="text-xs text-blush/90 pt-2">
-                            * برای کیک‌های تولد سفارشی، لطفاً حداقل ۲۴ ساعت قبل اقدام فرمایید.
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- اطلاعات تماس -->
-                <div>
-                    <h4 class="font-bold text-base mb-4 text-blush">ارتباط با ما</h4>
-                    <ul class="space-y-3 text-sm text-cream/75">
-                        <li class="flex items-start gap-2.5">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta shrink-0 mt-1"></i>
-                            <span>تهران، شهرک غرب، بلوار دادمان، کارگاه قنادی خانگی وانیل</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i data-lucide="phone-call" class="w-4 h-4 text-terracotta shrink-0"></i>
-                            <span dir="ltr">۰۲۱ - ۸۸۰۰ ۱۲۳۴</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-terracotta shrink-0"></i>
-                            <span>دارای گواهی بهداشت و سلامت مواد غذایی</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 text-center text-xs text-cream/60">
-                <p>© ۱۴۰۵ تمامی حقوق برای «قنادی خانگی وانیل» محفوظ است. طراحی شده با عشق برای دوست‌داران شیرینی‌های خانگی.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- کشوی سبد خرید (Slide-out Cart Drawer) -->
-    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-chocolate/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- هدر سبد خرید -->
-        <div class="p-6 bg-white border-b border-blush flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <i data-lucide="shopping-bag" class="w-6 h-6 text-terracotta"></i>
-                <h3 class="text-lg font-extrabold text-chocolate">سبد خرید شما</h3>
-            </div>
-            <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-blush text-chocolate transition-colors cursor-pointer">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
+        <div>
+          <label for="customer-phone" class="block text-xs font-bold text-vanilla-900 mb-1">شماره تماس و توضیحات تکمیلی *</label>
+          <input
+            id="customer-phone"
+            type="text"
+            required
+            placeholder="مثال: 0912... یا توضیح زمان تحویل"
+            class="w-full rounded-xl border border-vanilla-300 bg-vanilla-50 px-3 py-2 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600"
+          />
         </div>
 
-        <!-- محتوای سبد خرید و فرم تسویه -->
-        <div class="flex-1 overflow-y-auto p-6 space-y-6">
-            <!-- لیست آیتم‌ها -->
-            <div id="cart-items-container" class="space-y-4">
-                <!-- آیتم‌ها توسط جاوااسکریپت رندر می‌شوند -->
-            </div>
-
-            <!-- فرم اطلاعات تحویل (وقتی سبد پر است نمایش داده می‌شود) -->
-            <form id="checkout-form" onsubmit="submitOrder(event)" class="hidden pt-6 border-t border-blush space-y-4">
-                <h4 class="font-extrabold text-base text-chocolate flex items-center gap-2">
-                    <i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i>
-                    <span>اطلاعات گیرنده و زمان ارسال</span>
-                </h4>
-                
-                <div>
-                    <label class="block text-xs font-bold text-chocolate mb-1">نام و نام خانوادگی تحویل‌گیرنده *</label>
-                    <input type="text" id="cust-name" required placeholder="مثلاً: مریم رضایی" class="w-full px-3.5 py-2.5 rounded-xl border border-blush bg-white text-sm focus:outline-none focus:border-terracotta">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-chocolate mb-1">شماره موبایل (جهت هماهنگی پیک) *</label>
-                    <input type="tel" id="cust-phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="w-full px-3.5 py-2.5 rounded-xl border border-blush bg-white text-sm focus:outline-none focus:border-terracotta text-left" dir="ltr">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-chocolate mb-1">بازه زمانی تحویل *</label>
-                    <select id="cust-slot" class="w-full px-3.5 py-2.5 rounded-xl border border-blush bg-white text-sm focus:outline-none focus:border-terracotta">
-                        <option value="امروز - ساعت ۱۶ تا ۱۹">امروز - ساعت ۱۶ تا ۱۹</option>
-                        <option value="فردا - ساعت ۱۱ تا ۱۴">فردا - ساعت ۱۱ تا ۱۴</option>
-                        <option value="فردا - ساعت ۱۷ تا ۲۰">فردا - ساعت ۱۷ تا ۲۰</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-chocolate mb-1">آدرس دقیق پستی *</label>
-                    <textarea id="cust-address" required rows="2" placeholder="خیابان، کوچه، پلاک، واحد..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush bg-white text-sm focus:outline-none focus:border-terracotta"></textarea>
-                </div>
-            </form>
+        <div>
+          <label for="customer-address" class="block text-xs font-bold text-vanilla-900 mb-1">محدوده / آدرس تحویل *</label>
+          <textarea
+            id="customer-address"
+            rows="2"
+            required
+            placeholder="محله، خیابان و آدرس دقیق یا محدوده تحویل برای محاسبه مسیر ارسال"
+            class="w-full rounded-xl border border-vanilla-300 bg-vanilla-50 px-3 py-2 text-sm text-vanilla-900 focus:outline-none focus:border-vanilla-600"
+          ></textarea>
         </div>
 
-        <!-- فوتر سبد خرید (جمع کل و دکمه ثبت) -->
-        <div id="cart-footer" class="hidden p-6 bg-white border-t border-blush space-y-4">
-            <div class="space-y-2 text-sm">
-                <div class="flex justify-between text-chocolate/75">
-                    <span>مبلغ کل سفارش:</span>
-                    <span id="cart-subtotal" class="font-bold">۰ تومان</span>
-                </div>
-                <div class="flex justify-between text-chocolate/75">
-                    <span>هزینه ارسال با پیک مخصوص:</span>
-                    <span id="cart-shipping" class="font-bold text-terracotta">۶۵,۰۰۰ تومان</span>
-                </div>
-                <div class="flex justify-between text-base font-extrabold text-chocolate pt-2 border-t border-blush">
-                    <span>مبلغ قابل پرداخت:</span>
-                    <span id="cart-grand-total" class="text-terracotta">۰ تومان</span>
-                </div>
-            </div>
+        <button
+          id="submit-whatsapp-btn"
+          type="submit"
+          class="w-full rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white py-3 px-4 text-sm font-bold shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>ارسال سفارش در واتساپ</span>
+        </button>
+      </form>
 
-            <button type="submit" form="checkout-form" class="w-full bg-terracotta hover:bg-terracotta-dark text-white py-3.5 rounded-2xl font-bold text-base shadow-lg shadow-terracotta/25 transition-all cursor-pointer flex items-center justify-center gap-2">
-                <span>ثبت نهایی سفارش</span>
-                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-            </button>
+      <!-- On-screen Confirmation Preview -->
+      <div id="order-confirmation-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-extrabold text-emerald-900">پیش‌نمایش تأیید سفارش</span>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">آماده واتساپ</span>
         </div>
-    </aside>
-
-    <!-- مودال رسید تایید سفارش (Order Confirmation Receipt Modal) -->
-    <div id="receipt-modal" class="fixed inset-0 bg-chocolate/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-blush text-center space-y-5 animate-fade-in">
-            <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto">
-                <i data-lucide="check" class="w-9 h-9"></i>
-            </div>
-            
-            <div>
-                <h3 class="text-xl font-extrabold text-chocolate">سفارش شما با موفقیت ثبت شد!</h3>
-                <p class="text-sm text-chocolate/70 mt-1">کد پیگیری سفارش: <span id="receipt-code" class="font-extrabold text-terracotta">#VN-4829</span></p>
-            </div>
-
-            <div class="bg-cream rounded-2xl p-4 text-right space-y-2 text-xs sm:text-sm border border-blush">
-                <div class="flex justify-between">
-                    <span class="text-chocolate/70">تحویل‌گیرنده:</span>
-                    <span id="receipt-name" class="font-bold text-chocolate"></span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-chocolate/70">زمان ارسال:</span>
-                    <span id="receipt-slot" class="font-bold text-chocolate"></span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-chocolate/70">مبلغ کل پرداختی:</span>
-                    <span id="receipt-total" class="font-extrabold text-terracotta"></span>
-                </div>
-            </div>
-
-            <p class="text-xs text-chocolate/70 leading-relaxed">
-                همکاران ما در قنادی وانیل تا دقایقی دیگر جهت تایید نهایی و شروع پخت تازه با شماره شما تماس خواهند گرفت.
-            </p>
-
-            <button onclick="closeReceiptModal()" class="w-full bg-chocolate hover:bg-chocolate/90 text-white py-3.5 rounded-2xl font-bold text-sm transition-colors cursor-pointer">
-                متوجه شدم، بازگشت به سایت
-            </button>
-        </div>
+        <p class="text-xs text-emerald-900 leading-relaxed">
+          متن سفارش زیر آماده ارسال به واتساپ است. هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.
+        </p>
+        <pre id="confirmation-message-preview" class="whitespace-pre-wrap font-sans text-xs bg-white rounded-xl p-3 border border-emerald-200 text-vanilla-900 leading-relaxed"></pre>
+        <a
+          id="direct-whatsapp-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-3 text-xs font-bold transition"
+        >
+          باز کردن مجدد چت واتساپ
+        </a>
+      </div>
     </div>
+  </aside>
 
-    <!-- پیام اطلاع‌رسانی شناور (Toast Notification) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-chocolate text-cream px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <i data-lucide="check-circle" class="w-5 h-5 text-terracotta shrink-0"></i>
-        <span id="toast-message" class="text-sm font-medium">محصول به سبد خرید اضافه شد</span>
-    </div>
+  <script>
+    // =========================================================================
+    // CONFIG: شماره واتساپ و قیمت‌های قابل ویرایش منو و کیک سفارشی
+    // فرمت شماره واتساپ: بدون صفر اول و بدون علامت + (مثال: '989120000000')
+    // =========================================================================
+    const CONFIG = {
+      shopName: 'قنادی خانگی وانیل',
+      whatsappPhone: '989120000000',
+      currencyLabel: 'تومان',
+      shippingNotice: 'هزینه ارسال با مشتری میباشد و پس از ثبت سفارش بسته به مسیر محاسبه و اضافه می‌شود.',
 
-    <script>
-        // داده‌های محصولات منوی قنادی وانیل
-        const products = [
-            {
-                id: 1,
-                name: 'کیک ردولوت کلاسیک',
-                category: 'birthday',
-                categoryLabel: 'کیک تولد',
-                weight: '۱.۲ کیلوگرم (۸ نفره)',
-                price: 780000,
-                description: 'بافت مخملی قرمز با کرم پنیری ماسکارپونه و وانیل طبیعی، بسیار لطیف و خوش‌عطر.',
-                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 2,
-                name: 'کیک شکلاتی خیس بلژیکی',
-                category: 'birthday',
-                categoryLabel: 'کیک تولد',
-                weight: '۱.۵ کیلوگرم (۱۰ نفره)',
-                price: 890000,
-                description: 'کیک شکلاتی غنی با سس گاناش شکلات تلخ بلژیکی و مغز فندق برشته.',
-                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 3,
-                name: 'چیزکیک سن سباستین',
-                category: 'cheesecake',
-                categoryLabel: 'چیزکیک و دسر',
-                weight: '۱ کیلوگرم (۸ برش)',
-                price: 720000,
-                description: 'چیزکیک سوخته اسپانیایی با بافت فوق‌العاده خامه‌ای، سرو شده همراه با سس شکلات گرم.',
-                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 4,
-                name: 'کیک هویج و گردو خانگی',
-                category: 'cafe',
-                categoryLabel: 'عصرانه و کافی‌شاپی',
-                weight: '۹۰۰ گرم (۸ برش)',
-                price: 540000,
-                description: 'پخته‌شده با هویج تازه، گردوی فراوان، دارچین و رویه کرم چیز لیمویی ملایم.',
-                image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 5,
-                name: 'کیک توت‌فرنگی و خامه وانیلی',
-                category: 'birthday',
-                categoryLabel: 'کیک تولد',
-                weight: '۱.۳ کیلوگرم (۸ تا ۱۰ نفر)',
-                price: 820000,
-                description: 'اسفنج وانیلی سبک با لایه‌های توت‌فرنگی تازه دست‌چین و خامه فرم‌گرفته طبیعی.',
-                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 6,
-                name: 'تیرامیسو اصیل خانگی',
-                category: 'cheesecake',
-                categoryLabel: 'چیزکیک و دسر',
-                weight: '۸۵۰ گرم (۶ نفره)',
-                price: 610000,
-                description: 'بیسکویت لیدی‌فینگر دست‌ساز آغشته به اسپرسو تازه با کرم ماسکارپونه و پودر کاکائو.',
-                image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 7,
-                name: 'کیک سیب و دارچین کاراملی',
-                category: 'cafe',
-                categoryLabel: 'عصرانه و کافی‌شاپی',
-                weight: '۸۵۰ گرم (۸ برش)',
-                price: 490000,
-                description: 'بهترین همراه برای چای و قهوه عصرانه با تکه‌های سیب کاراملی‌شده و عطر هل و دارچین.',
-                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80'
-            },
-            {
-                id: 8,
-                name: 'چیزکیک لوتوس و کارامل',
-                category: 'cheesecake',
-                categoryLabel: 'چیزکیک و دسر',
-                weight: '۱.۱ کیلوگرم (۸ برش)',
-                price: 760000,
-                description: 'پایه بیسکویت کاراملی لوتوس، کرم پنیری لطیف و روکش کرم بیسکویت لوتوس اصیل.',
-                image: 'https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=800&q=80'
-            }
-        ];
+      categories: [
+        'همه',
+        'کیک تولد',
+        'کیک عصرانه',
+        'چیزکیک و دسر'
+      ],
 
-        // وضعیت سبد خرید
-        let cart = [];
-
-        // وضعیت کیک اختصاصی
-        let customCakeState = {
-            sponge: 'وانیلی کلاسیک',
-            spongeExtra: 0,
-            filling: 'موز و گردو و خامه',
-            fillingExtra: 0,
-            weightMultiplier: 1,
-            weightLabel: '۱ کیلوگرم (مناسب ۶ تا ۸ نفر)',
-            basePricePerKg: 680000,
-            deliveryDate: ''
-        };
-
-        // تبدیل اعداد انگلیسی به فارسی و فرمت سه‌رقمی
-        function formatPrice(num) {
-            return num.toLocaleString('fa-IR');
+      products: [
+        {
+          id: 'cake-vanilla-berry',
+          name: 'کیک وانیلی توت‌فرنگی و خامه',
+          category: 'کیک تولد',
+          weight: 'حدود ۱.۵ کیلوگرم',
+          price: 850000,
+          emoji: '🍓',
+          description: 'اسفنج وانیلی لطیف با خامه قنادی تازه و لایه توت‌فرنگی'
+        },
+        {
+          id: 'cake-chocolate-fudge',
+          name: 'کیک شکلاتی تلخ و کارامل',
+          category: 'کیک تولد',
+          weight: 'حدود ۱.۸ کیلوگرم',
+          price: 980000,
+          emoji: '🍫',
+          description: 'کیک شکلاتی غنی با گاناش شکلات تلخ و سس کارامل خانگی'
+        },
+        {
+          id: 'cake-pistachio-rose',
+          name: 'کیک پسته و گل محمدی',
+          category: 'کیک تولد',
+          weight: 'حدود ۱.۵ کیلوگرم',
+          price: 1120000,
+          emoji: '🌿',
+          description: 'ترکیب خوش‌عطر پسته آسیاب‌شده، خامه و رایحه ملایم گلاب و گل محمدی'
+        },
+        {
+          id: 'tea-cake-orange-cardamom',
+          name: 'کیک پرتقال و هل خانگی',
+          category: 'کیک عصرانه',
+          weight: 'حدود ۸۰۰ گرم',
+          price: 360000,
+          emoji: '🍊',
+          description: 'مناسب عصرانه و چای با آب و پوست پرتقال تازه و هل معطر'
+        },
+        {
+          id: 'tea-cake-walnut-date',
+          name: 'کیک گردو، خرما و دارچین',
+          category: 'کیک عصرانه',
+          weight: 'حدود ۹۰۰ گرم',
+          price: 420000,
+          emoji: '🌰',
+          description: 'بافت منسجم و خانگی با مغز گردوی تازه، خرما و دارچین'
+        },
+        {
+          id: 'dessert-basque-cheesecake',
+          name: 'چیزکیک سان سباستین خانگی',
+          category: 'چیزکیک و دسر',
+          weight: 'حدود ۱ کیلوگرم',
+          price: 790000,
+          emoji: '🧀',
+          description: 'بافت خامه‌ای و کاراملی‌شده در فر با سرو ساده یا سس شکلات'
+        },
+        {
+          id: 'dessert-tiramisu-cup',
+          name: 'تیرامیسو کلاسیک قهوه و ماسکارپونه',
+          category: 'چیزکیک و دسر',
+          weight: 'ظرف خانوادگی ۶۵۰ گرمی',
+          price: 540000,
+          emoji: '☕',
+          description: 'لایه بیسکویت لیدی‌فینگر آغشته به قهوه تازه و کرم ماسکارپونه'
         }
+      ],
 
-        function toPersianDigits(num) {
-            return num.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-        }
+      customCakePricing: {
+        baseFlavors: [
+          { id: 'vanilla', label: 'اسفنج وانیلی کلاسیک', extraPerKg: 0 },
+          { id: 'chocolate', label: 'اسفنج شکلاتی کاکائویی', extraPerKg: 60000 },
+          { id: 'lemon-almond', label: 'اسفنج لیمو و بادام', extraPerKg: 80000 }
+        ],
+        fillings: [
+          { id: 'classic-cream', label: 'خامه وانیلی و گردو', extraPerKg: 0 },
+          { id: 'berry-compote', label: 'کمپوت توت‌فرنگی و خامه', extraPerKg: 90000 },
+          { id: 'caramel-banana', label: 'کارامل نمکی، موز و شکلات', extraPerKg: 110000 },
+          { id: 'pistachio-cream', label: 'کرم پسته ویژه', extraPerKg: 180000 }
+        ],
+        weights: [
+          { kg: 1.5, label: '۱.۵ کیلوگرم (مناسب ۶ تا ۸ نفر)', price: 880000 },
+          { kg: 2.0, label: '۲ کیلوگرم (مناسب ۱۰ تا ۱۲ نفر)', price: 1160000 },
+          { kg: 2.5, label: '۲.۵ کیلوگرم (مناسب ۱۴ تا ۱۶ نفر)', price: 1440000 },
+          { kg: 3.0, label: '۳ کیلوگرم (مناسب ۱۸ تا ۲۰ نفر)', price: 1710000 }
+        ]
+      }
+    };
 
-        // رندر کردن کارت‌های محصولات
-        function renderProducts(category = 'all') {
-            const grid = document.getElementById('products-grid');
-            const filtered = category === 'all' 
-                ? products 
-                : products.filter(p => p.category === category);
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    const state = {
+      selectedCategory: 'همه',
+      cart: []
+    };
 
-            grid.innerHTML = filtered.map(product => `
-                <div class="bg-white rounded-3xl border border-blush overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
-                    <div class="relative aspect-[4/3] overflow-hidden bg-blush-light">
-                        <img src="${product.image}" 
-                             onerror="this.src='https://placehold.co/600x450/F4E4E1/3E2723?text=${encodeURIComponent(product.name)}'"
-                             alt="${product.name}" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-chocolate text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs">
-                            ${product.categoryLabel}
-                        </span>
-                    </div>
-                    
-                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                <h3 class="font-extrabold text-lg text-chocolate group-hover:text-terracotta transition-colors">${product.name}</h3>
-                            </div>
-                            <p class="text-xs text-chocolate/70 leading-relaxed line-clamp-2">${product.description}</p>
-                            <div class="inline-flex items-center gap-1.5 text-xs font-medium text-chocolate/65 bg-cream px-2.5 py-1 rounded-lg">
-                                <i data-lucide="scale" class="w-3.5 h-3.5 text-terracotta"></i>
-                                <span>${product.weight}</span>
-                            </div>
-                        </div>
+    // =========================================================================
+    // Formatting & Helper Functions
+    // =========================================================================
+    function formatPrice(amount) {
+      const safeNum = Number.isFinite(Number(amount)) ? Math.round(Number(amount)) : 0;
+      return `${safeNum.toLocaleString('fa-IR')} ${CONFIG.currencyLabel}`;
+    }
 
-                        <div class="pt-3 border-t border-blush/70 flex items-center justify-between gap-2">
-                            <div>
-                                <span class="block text-xs text-chocolate/60">قیمت:</span>
-                                <span class="text-lg font-extrabold text-chocolate">${formatPrice(product.price)}</span>
-                                <span class="text-xs font-bold text-chocolate/70">تومان</span>
-                            </div>
-                            <button onclick="addToCart(${product.id})" class="flex items-center gap-1.5 bg-blush hover:bg-terracotta text-chocolate hover:text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                                <span>افزودن</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
 
-            lucide.createIcons();
-        }
+    function getDefaultDeliveryDate() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 2);
+      const yyyy = tomorrow.getFullYear();
+      const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+      const dd = String(tomorrow.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
 
-        // فیلتر دسته‌بندی‌ها
-        function filterProducts(category) {
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.dataset.cat === category) {
-                    btn.classList.remove('bg-blush/70', 'text-chocolate', 'hover:bg-blush');
-                    btn.classList.add('bg-terracotta', 'text-white', 'shadow-md');
-                } else {
-                    btn.classList.remove('bg-terracotta', 'text-white', 'shadow-md');
-                    btn.classList.add('bg-blush/70', 'text-chocolate', 'hover:bg-blush');
-                }
-            });
-            renderProducts(category);
-        }
+    function calculateCustomCakePrice() {
+      const baseSelect = document.getElementById('custom-base');
+      const fillingSelect = document.getElementById('custom-filling');
+      const weightSelect = document.getElementById('custom-weight');
 
-        // منطق سفارش کیک اختصاصی
-        function selectCustomOption(type, label, extraPrice, btnElement) {
-            if (type === 'sponge') {
-                customCakeState.sponge = label;
-                customCakeState.spongeExtra = extraPrice;
-                document.querySelectorAll('.custom-opt-sponge').forEach(el => {
-                    el.classList.remove('border-terracotta', 'bg-blush-light');
-                    el.classList.add('border-blush');
-                });
-                document.getElementById('summary-sponge').textContent = label;
-            } else if (type === 'filling') {
-                customCakeState.filling = label;
-                customCakeState.fillingExtra = extraPrice;
-                document.querySelectorAll('.custom-opt-filling').forEach(el => {
-                    el.classList.remove('border-terracotta', 'bg-blush-light');
-                    el.classList.add('border-blush');
-                });
-                document.getElementById('summary-filling').textContent = label;
-            }
+      const weightObj = CONFIG.customCakePricing.weights.find(w => String(w.kg) === weightSelect.value) || CONFIG.customCakePricing.weights[0];
+      const baseObj = CONFIG.customCakePricing.baseFlavors.find(b => b.id === baseSelect.value) || CONFIG.customCakePricing.baseFlavors[0];
+      const fillingObj = CONFIG.customCakePricing.fillings.find(f => f.id === fillingSelect.value) || CONFIG.customCakePricing.fillings[0];
 
-            btnElement.classList.remove('border-blush');
-            btnElement.classList.add('border-terracotta', 'bg-blush-light');
-            calculateCustomPrice();
-        }
+      const total = Math.round(weightObj.price + (baseObj.extraPerKg + fillingObj.extraPerKg) * weightObj.kg);
+      return { weightObj, baseObj, fillingObj, total };
+    }
 
-        function selectCustomWeight(multiplier, label, btnElement) {
-            customCakeState.weightMultiplier = multiplier;
-            customCakeState.weightLabel = label;
-            document.querySelectorAll('.custom-opt-weight').forEach(el => {
-                el.classList.remove('border-terracotta', 'bg-blush-light');
-                el.classList.add('border-blush');
-            });
-            btnElement.classList.remove('border-blush');
-            btnElement.classList.add('border-terracotta', 'bg-blush-light');
-            document.getElementById('summary-weight').textContent = label;
-            calculateCustomPrice();
-        }
+    // =========================================================================
+    // Render Catalog & Category Tabs
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CONFIG.categories.map(category => {
+        const isActive = state.selectedCategory === category;
+        const activeClasses = isActive
+          ? 'bg-vanilla-800 text-white border-vanilla-800 shadow-2xs'
+          : 'bg-white text-vanilla-800 border-vanilla-200 hover:bg-vanilla-100';
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-category="${escapeHtml(category)}"
+            class="category-tab-btn rounded-full border px-4 py-1.5 text-xs sm:text-sm font-bold transition ${activeClasses}"
+          >
+            ${escapeHtml(category)}
+          </button>
+        `;
+      }).join('');
 
-        function updateCustomDate(val) {
-            customCakeState.deliveryDate = val.trim();
-            document.getElementById('summary-date').textContent = val.trim() ? val.trim() : 'انتخاب نشده';
-        }
-
-        function calculateCustomPrice() {
-            const perKg = customCakeState.basePricePerKg + customCakeState.spongeExtra + customCakeState.fillingExtra;
-            const total = Math.round(perKg * customCakeState.weightMultiplier);
-            document.getElementById('custom-total-price').textContent = formatPrice(total);
-            return total;
-        }
-
-        function addCustomCakeToCart() {
-            const total = calculateCustomPrice();
-            const messageText = document.getElementById('custom-message').value.trim();
-            const dateText = customCakeState.deliveryDate || 'هماهنگی تلفنی';
-
-            const customItem = {
-                id: 'custom-' + Date.now(),
-                name: `کیک اختصاصی (${customCakeState.sponge})`,
-                price: total,
-                quantity: 1,
-                details: `فیلینگ: ${customCakeState.filling} | وزن: ${customCakeState.weightLabel}${messageText ? ` | متن: «${messageText}»` : ''} | تحویل: ${dateText}`,
-                image: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=400&q=80'
-            };
-
-            cart.push(customItem);
-            updateCartUI();
-            showToast('کیک اختصاصی شما به سبد خرید اضافه شد!');
-            toggleCart(true);
-        }
-
-        // مدیریت سبد خرید
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const existing = cart.find(item => item.id === productId);
-            if (existing) {
-                existing.quantity += 1;
-            } else {
-                cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    quantity: 1,
-                    details: product.weight,
-                    image: product.image
-                });
-            }
-
-            updateCartUI();
-            showToast(`«${product.name}» به سبد خرید اضافه شد`);
-        }
-
-        function updateQuantity(itemId, delta) {
-            const index = cart.findIndex(item => item.id === itemId);
-            if (index === -1) return;
-
-            cart[index].quantity += delta;
-            if (cart[index].quantity <= 0) {
-                cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
-
-        function removeItem(itemId) {
-            cart = cart.filter(item => item.id !== itemId);
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-            const badge = document.getElementById('cart-badge');
-            badge.textContent = toPersianDigits(totalItems);
-            badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 200);
-
-            const container = document.getElementById('cart-items-container');
-            const checkoutForm = document.getElementById('checkout-form');
-            const cartFooter = document.getElementById('cart-footer');
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 space-y-3">
-                        <div class="w-16 h-16 rounded-full bg-blush/60 text-chocolate/40 flex items-center justify-center mx-auto">
-                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
-                        </div>
-                        <p class="font-bold text-chocolate">سبد خرید شما فعلاً خالی است</p>
-                        <p class="text-xs text-chocolate/60">از منوی خوشمزه وانیل، کیک دلخواهتان را انتخاب کنید.</p>
-                    </div>
-                `;
-                checkoutForm.classList.add('hidden');
-                cartFooter.classList.add('hidden');
-                lucide.createIcons();
-                return;
-            }
-
-            checkoutForm.classList.remove('hidden');
-            cartFooter.classList.remove('hidden');
-
-            container.innerHTML = cart.map(item => `
-                <div class="bg-white p-3.5 rounded-2xl border border-blush flex gap-3.5 items-center shadow-xs">
-                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-blush-light">
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-start gap-2">
-                            <h5 class="font-bold text-sm text-chocolate truncate">${item.name}</h5>
-                            <button onclick="removeItem('${item.id}')" class="text-chocolate/40 hover:text-red-500 transition-colors cursor-pointer" title="حذف">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <p class="text-[11px] text-chocolate/65 mt-0.5 line-clamp-2">${item.details}</p>
-                        <div class="flex items-center justify-between mt-2.5">
-                            <span class="text-xs font-extrabold text-terracotta">${formatPrice(item.price * item.quantity)} تومان</span>
-                            <div class="flex items-center gap-2 bg-cream px-2 py-1 rounded-xl border border-blush">
-                                <button onclick="updateQuantity('${item.id}', 1)" class="w-5 h-5 flex items-center justify-center text-chocolate hover:text-terracotta font-bold cursor-pointer">+</button>
-                                <span class="text-xs font-bold w-4 text-center">${toPersianDigits(item.quantity)}</span>
-                                <button onclick="updateQuantity('${item.id}', -1)" class="w-5 h-5 flex items-center justify-center text-chocolate hover:text-terracotta font-bold cursor-pointer">-</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const shipping = subtotal >= 1500000 ? 0 : 65000;
-            const grandTotal = subtotal + shipping;
-
-            document.getElementById('cart-subtotal').textContent = `${formatPrice(subtotal)} تومان`;
-            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'رایگان 🎉' : `${formatPrice(shipping)} تومان`;
-            document.getElementById('cart-grand-total').textContent = `${formatPrice(grandTotal)} تومان`;
-
-            lucide.createIcons();
-        }
-
-        // باز و بسته کردن کشوی سبد خرید
-        function toggleCart(open) {
-            const overlay = document.getElementById('cart-overlay');
-            const drawer = document.getElementById('cart-drawer');
-            if (open) {
-                overlay.classList.remove('hidden');
-                drawer.classList.remove('-translate-x-full');
-            } else {
-                overlay.classList.add('hidden');
-                drawer.classList.add('-translate-x-full');
-            }
-        }
-
-        // منوی موبایل
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // ثبت نهایی سفارش و نمایش رسید
-        function submitOrder(e) {
-            e.preventDefault();
-            if (cart.length === 0) return;
-
-            const name = document.getElementById('cust-name').value.trim();
-            const slot = document.getElementById('cust-slot').value;
-            const grandTotalText = document.getElementById('cart-grand-total').textContent;
-            const randomCode = '#VN-' + toPersianDigits(Math.floor(1000 + Math.random() * 9000));
-
-            document.getElementById('receipt-code').textContent = randomCode;
-            document.getElementById('receipt-name').textContent = name;
-            document.getElementById('receipt-slot').textContent = slot;
-            document.getElementById('receipt-total').textContent = grandTotalText;
-
-            toggleCart(false);
-            const modal = document.getElementById('receipt-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            // خالی کردن سبد خرید و فرم
-            cart = [];
-            document.getElementById('checkout-form').reset();
-            updateCartUI();
-        }
-
-        function closeReceiptModal() {
-            const modal = document.getElementById('receipt-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // نمایش پیام Toast
-        let toastTimeout;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3000);
-        }
-
-        // راه‌اندازی اولیه صفحه
-        window.addEventListener('DOMContentLoaded', () => {
-            renderProducts('all');
-            updateCartUI();
-            lucide.createIcons();
+      container.querySelectorAll('.category-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.getAttribute('data-category');
+          renderCategoryTabs();
+          renderProducts();
         });
-    </script>
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = state.selectedCategory === 'همه'
+        ? CONFIG.products
+        : CONFIG.products.filter(item => item.category === state.selectedCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-white border border-vanilla-200 p-8 text-center text-sm text-vanilla-700">
+            در این دسته‌بندی محصولی ثبت نشده است.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="rounded-3xl bg-white border border-vanilla-200 p-5 shadow-2xs hover:shadow-sm transition flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-vanilla-100 border border-vanilla-200 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                ${escapeHtml(product.emoji)}
+              </div>
+              <span class="rounded-full bg-vanilla-100 text-vanilla-800 px-3 py-1 text-xs font-semibold">
+                ${escapeHtml(product.category)}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-vanilla-900 leading-snug">${escapeHtml(product.name)}</h3>
+              <p class="text-xs text-vanilla-700 font-medium mt-0.5">${escapeHtml(product.weight)}</p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-vanilla-800/85 leading-relaxed">
+              ${escapeHtml(product.description)}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-vanilla-100 flex items-center justify-between gap-3">
+            <span class="font-extrabold text-sm sm:text-base text-vanilla-900">${formatPrice(product.price)}</span>
+            <button
+              type="button"
+              data-product-id="${escapeHtml(product.id)}"
+              class="add-catalog-btn rounded-xl bg-vanilla-800 hover:bg-vanilla-900 text-white px-3.5 py-2 text-xs sm:text-sm font-bold transition active:scale-[0.98]"
+            >
+              افزودن به سبد
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.add-catalog-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-product-id');
+          const product = CONFIG.products.find(p => p.id === id);
+          if (product) {
+            addToCart({
+              key: `catalog-${product.id}`,
+              title: product.name,
+              subtitle: product.weight,
+              unitPrice: product.price,
+              quantity: 1
+            });
+            openCartDrawer();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // Custom Cake Builder Initialization & Updates
+    // =========================================================================
+    function initCustomCakeBuilder() {
+      const baseSelect = document.getElementById('custom-base');
+      const fillingSelect = document.getElementById('custom-filling');
+      const weightSelect = document.getElementById('custom-weight');
+      const dateInput = document.getElementById('custom-date');
+      const textInput = document.getElementById('custom-text');
+      const addBtn = document.getElementById('add-custom-cake-btn');
+
+      baseSelect.innerHTML = CONFIG.customCakePricing.baseFlavors
+        .map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.label)}</option>`)
+        .join('');
+
+      fillingSelect.innerHTML = CONFIG.customCakePricing.fillings
+        .map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.label)}</option>`)
+        .join('');
+
+      weightSelect.innerHTML = CONFIG.customCakePricing.weights
+        .map(w => `<option value="${escapeHtml(String(w.kg))}">${escapeHtml(w.label)}</option>`)
+        .join('');
+
+      dateInput.value = getDefaultDeliveryDate();
+
+      const updatePreview = () => {
+        const { weightObj, baseObj, fillingObj, total } = calculateCustomCakePrice();
+        const cakeText = textInput.value.trim();
+        const deliveryDate = dateInput.value || 'تعیین نشده';
+
+        document.getElementById('custom-preview-details').innerHTML = `
+          <div><span class="font-bold">پایه:</span> ${escapeHtml(baseObj.label)}</div>
+          <div><span class="font-bold">فیلینگ:</span> ${escapeHtml(fillingObj.label)}</div>
+          <div><span class="font-bold">وزن:</span> ${escapeHtml(weightObj.label)}</div>
+          <div><span class="font-bold">تاریخ تحویل:</span> ${escapeHtml(deliveryDate)}</div>
+          <div><span class="font-bold">نوشته روی کیک:</span> ${cakeText ? escapeHtml(cakeText) : 'بدون نوشته'}</div>
+        `;
+        document.getElementById('custom-total-price').textContent = formatPrice(total);
+      };
+
+      [baseSelect, fillingSelect, weightSelect, dateInput, textInput].forEach(el => {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+
+      addBtn.addEventListener('click', () => {
+        const { weightObj, baseObj, fillingObj, total } = calculateCustomCakePrice();
+        const cakeText = textInput.value.trim();
+        const deliveryDate = dateInput.value || 'هماهنگ شود';
+        const detailsSummary = `${baseObj.label} • فیلینگ: ${fillingObj.label} • ${weightObj.kg} کیلوگرم • تحویل: ${deliveryDate}${cakeText ? ` • نوشته: «${cakeText}»` : ''}`;
+
+        addToCart({
+          key: `custom-${baseObj.id}-${fillingObj.id}-${weightObj.kg}-${deliveryDate}-${cakeText}-${Date.now()}`,
+          title: `کیک اختصاصی (${weightObj.kg} کیلوگرم)`,
+          subtitle: detailsSummary,
+          unitPrice: total,
+          quantity: 1
+        });
+        openCartDrawer();
+      });
+
+      updatePreview();
+    }
+
+    // =========================================================================
+    // Cart Operations & Rendering
+    // =========================================================================
+    function addToCart(newItem) {
+      const existingIndex = state.cart.findIndex(item => item.key === newItem.key && !item.key.startsWith('custom-'));
+      if (existingIndex > -1) {
+        state.cart[existingIndex].quantity += newItem.quantity;
+      } else {
+        state.cart.push(newItem);
+      }
+      renderCart();
+    }
+
+    function updateCartQuantity(index, delta) {
+      if (!state.cart[index]) return;
+      const nextQty = state.cart[index].quantity + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(index, 1);
+      } else {
+        state.cart[index].quantity = nextQty;
+      }
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      if (!state.cart[index]) return;
+      state.cart.splice(index, 1);
+      renderCart();
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const subtotalEl = document.getElementById('cart-subtotal');
+
+      const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      badge.textContent = totalCount.toLocaleString('fa-IR');
+      subtotalEl.textContent = formatPrice(getCartSubtotal());
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-dashed border-vanilla-300 p-6 text-center space-y-2">
+            <p class="text-sm font-bold text-vanilla-900">سبد سفارش شما خالی است</p>
+            <p class="text-xs text-vanilla-700">از منوی بالا یا بخش کیک اختصاصی گزینه دلخواه را اضافه کنید.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="rounded-2xl bg-white border border-vanilla-200 p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h4 class="font-bold text-sm text-vanilla-900 leading-snug">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-vanilla-700 mt-0.5 leading-relaxed">${escapeHtml(item.subtitle)}</p>
+            </div>
+            <button
+              type="button"
+              data-remove-index="${idx}"
+              class="remove-item-btn text-xs text-berry-600 hover:text-berry-500 font-bold px-2 py-1 rounded-lg hover:bg-berry-50 transition shrink-0"
+              aria-label="حذف آیتم"
+            >
+              حذف
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-vanilla-100">
+            <div class="inline-flex items-center rounded-xl border border-vanilla-200 bg-vanilla-50">
+              <button
+                type="button"
+                data-qty-index="${idx}"
+                data-delta="-1"
+                class="qty-btn w-8 h-8 flex items-center justify-center font-bold text-vanilla-900 hover:bg-vanilla-100 rounded-r-xl"
+                aria-label="کاهش تعداد"
+              >
+                −
+              </button>
+              <span class="px-2.5 text-xs font-extrabold text-vanilla-900">${item.quantity.toLocaleString('fa-IR')}</span>
+              <button
+                type="button"
+                data-qty-index="${idx}"
+                data-delta="1"
+                class="qty-btn w-8 h-8 flex items-center justify-center font-bold text-vanilla-900 hover:bg-vanilla-100 rounded-l-xl"
+                aria-label="افزایش تعداد"
+              >
+                +
+              </button>
+            </div>
+
+            <span class="text-xs sm:text-sm font-extrabold text-vanilla-900">
+              ${formatPrice(item.unitPrice * item.quantity)}
+            </span>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = Number(btn.getAttribute('data-qty-index'));
+          const delta = Number(btn.getAttribute('data-delta'));
+          updateCartQuantity(index, delta);
+        });
+      });
+
+      container.querySelectorAll('.remove-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const index = Number(btn.getAttribute('data-remove-index'));
+          removeCartItem(index);
+        });
+      });
+    }
+
+    // =========================================================================
+    // Drawer Controls
+    // =========================================================================
+    function openCartDrawer() {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      overlay.classList.remove('hidden');
+      overlay.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('-translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('-translate-x-full');
+      overlay.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        if (drawer.classList.contains('-translate-x-full')) {
+          overlay.classList.add('hidden');
+        }
+      }, 260);
+    }
+
+    // =========================================================================
+    // WhatsApp Message Builder & Checkout Submission
+    // =========================================================================
+    function buildWhatsAppOrderMessage({ customerName, customerPhone, customerAddress }) {
+      const lines = [];
+      lines.push(`سلام، سفارش جدید از ${CONFIG.shopName}:`);
+      lines.push('------------------------');
+
+      state.cart.forEach((item, index) => {
+        const lineTotal = formatPrice(item.unitPrice * item.quantity);
+        lines.push(`${index + 1}. ${item.title} (${item.quantity} عدد) - ${lineTotal}`);
+        if (item.subtitle) {
+          lines.push(`   جزئیات: ${item.subtitle}`);
+        }
+      });
+
+      lines.push('------------------------');
+      lines.push(`جمع اقلام: ${formatPrice(getCartSubtotal())}`);
+      lines.push(CONFIG.shippingNotice);
+      lines.push('------------------------');
+      lines.push(`نام سفارش‌دهنده: ${customerName}`);
+      lines.push(`شماره تماس / توضیحات: ${customerPhone}`);
+      lines.push(`محدوده / آدرس تحویل: ${customerAddress}`);
+
+      return lines.join('\n');
+    }
+
+    function showFormFeedback(message, isError = true) {
+      const box = document.getElementById('form-feedback');
+      box.textContent = message;
+      box.classList.remove('hidden', 'bg-berry-50', 'text-berry-600', 'border', 'border-berry-100', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      if (isError) {
+        box.classList.add('bg-berry-50', 'text-berry-600', 'border', 'border-berry-100');
+      } else {
+        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+      }
+    }
+
+    function initCheckoutForm() {
+      const form = document.getElementById('checkout-form');
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        if (state.cart.length === 0) {
+          showFormFeedback('لطفاً ابتدا حداقل یک کیک یا دسر به سبد سفارش اضافه کنید.', true);
+          return;
+        }
+
+        const customerName = document.getElementById('customer-name').value.trim();
+        const customerPhone = document.getElementById('customer-phone').value.trim();
+        const customerAddress = document.getElementById('customer-address').value.trim();
+
+        if (!customerName || !customerPhone || !customerAddress) {
+          showFormFeedback('لطفاً نام، شماره تماس/توضیحات و محدوده یا آدرس تحویل را تکمیل کنید.', true);
+          return;
+        }
+
+        const sanitizedPhone = String(CONFIG.whatsappPhone || '').replace(/\D/g, '');
+        if (!sanitizedPhone) {
+          showFormFeedback('شماره واتساپ در تنظیمات اولیه ثبت نشده است.', true);
+          return;
+        }
+
+        const orderMessage = buildWhatsAppOrderMessage({
+          customerName,
+          customerPhone,
+          customerAddress
+        });
+
+        const whatsappUrl = `https://wa.me/${sanitizedPhone}?text=${encodeURIComponent(orderMessage)}`;
+
+        showFormFeedback('پیام سفارش آماده شد و پنجره واتساپ در حال باز شدن است.', false);
+
+        const confirmationBox = document.getElementById('order-confirmation-box');
+        const previewEl = document.getElementById('confirmation-message-preview');
+        const directLinkEl = document.getElementById('direct-whatsapp-link');
+
+        previewEl.textContent = orderMessage;
+        directLinkEl.href = whatsappUrl;
+        confirmationBox.classList.remove('hidden');
+
+        try {
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          // Fallback handled by direct link button inside confirmation box
+        }
+      });
+    }
+
+    // =========================================================================
+    // Initialize App
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderCategoryTabs();
+        renderProducts();
+        initCustomCakeBuilder();
+        renderCart();
+        initCheckoutForm();
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cart-overlay').addEventListener('click', closeCartDrawer);
+      } catch (error) {
+        const mainEl = document.querySelector('main');
+        if (mainEl) {
+          const errBox = document.createElement('div');
+          errBox.className = 'max-w-xl mx-auto my-8 rounded-2xl bg-berry-50 border border-berry-100 p-4 text-sm text-berry-600 font-bold';
+          errBox.textContent = 'خطایی در بارگذاری بخش‌های صفحه رخ داد. لطفاً صفحه را تازه‌سازی کنید.';
+          mainEl.prepend(errBox);
+        }
+      }
+    });
+  </script>
 </body>
 </html>
